@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Press_Start_2P } from "next/font/google";
+import { Geist, Geist_Mono, Press_Start_2P, Pixelify_Sans, Orbitron, Space_Grotesk, Fredoka, Nunito } from "next/font/google";
 import MusicPlayer from "./music-player";
 import VisitorTracker from "./visitor-tracker";
 import PublicSiteStatus from "./public-site-status";
@@ -41,6 +41,14 @@ const pixelFont = Press_Start_2P({
   preload: false,
 });
 
+// One typeface set per animated theme. Variable fonts, latin subset, never preloaded: the browser only
+// downloads a family when the active theme actually uses it (Chinese text falls back to system CJK fonts).
+const pixelBody = Pixelify_Sans({ variable: "--font-pixel-body", subsets: ["latin"], display: "swap", preload: false });
+const techHead = Orbitron({ variable: "--font-tech-head", subsets: ["latin"], display: "swap", preload: false });
+const techBody = Space_Grotesk({ variable: "--font-tech-body", subsets: ["latin"], display: "swap", preload: false });
+const seaHead = Fredoka({ variable: "--font-sea-head", subsets: ["latin"], display: "swap", preload: false });
+const seaBody = Nunito({ variable: "--font-sea-body", subsets: ["latin"], display: "swap", preload: false });
+
 // Google Tag Manager for public pages only: the private studio under /admin is never tagged.
 const googleTagScript = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());var p=location.pathname;if(p!=="/admin"&&p.indexOf("/admin/")!==0){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=GTM-P4HZ4DZ5";document.head.appendChild(s)}`;
 
@@ -74,7 +82,7 @@ export default async function RootLayout({
     <DocumentLanguage siteTheme={siteTheme.id} siteScheme={siteTheme.id === "classic" ? undefined : siteTheme.scheme} style={custom ? themeStyle(themeSettings.theme, themeSettings.accent) : undefined}>
       <head><script dangerouslySetInnerHTML={{ __html: themeInitScript }} /><script dangerouslySetInnerHTML={{ __html: googleTagScript }} /></head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${pixelFont.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${pixelFont.variable} ${pixelBody.variable} ${techHead.variable} ${techBody.variable} ${seaHead.variable} ${seaBody.variable} antialiased`}
       >
         <ThemeSync />
         <SiteMotion />
@@ -83,7 +91,7 @@ export default async function RootLayout({
         <VisitorTracker />
         {siteTheme.id === "abyss" && <script src="/sea-world.js?v=1" defer />}
         {siteTheme.id === "depth" && <script src="/depth-world.js?v=2" defer />}
-        {siteTheme.id === "mario" && <><script src="/mario-world.js?v=2" defer /><script src="/mario-game.js?v=2" defer /></>}
+        {siteTheme.id === "mario" && <><script src="/mario-world.js?v=3" defer /><script src="/mario-game.js?v=3" defer /></>}
         <MusicPlayer tracks={tracks.map(track=>({id:track.id,title:track.title,artist:track.artist,src:track.audio_url,cover:track.cover_url}))}/>
       </body>
     </DocumentLanguage>

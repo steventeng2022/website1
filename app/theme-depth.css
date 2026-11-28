@@ -2,6 +2,7 @@
    Page-level rules are scoped to html[data-site-theme="depth"]; the backdrop and fly-through (.d3-*, html.d3-on)
    are created by /depth-world.js only when this theme is active. Motion respects prefers-reduced-motion. */
 html[data-site-theme="depth"] {
+  --d3-head: var(--font-tech-head, "Orbitron", "Segoe UI", sans-serif); --d3-body: var(--font-tech-body, "Space Grotesk", "Segoe UI", "Microsoft JhengHei", sans-serif);
   --d3-violet: #7c5cff; --d3-cyan: #22d3ee; --d3-pink: #ff4fd8;
   --d3-glass: linear-gradient(160deg, rgb(28 38 85 / .82), rgb(10 15 42 / .9));
   --d3-edge: rgb(124 92 255 / .38);
@@ -102,3 +103,19 @@ html.d3-on .public-site-status { display: none; }
 .d3-toggle:hover { border-color: var(--d3-cyan); }
 @media (prefers-reduced-motion: reduce) { .d3-cube, .d3-ring { animation: none; } .d3-float { transition: none; } }
 @media (max-width: 899px) { .d3-floor { height: 40vh; } .d3-shapes { opacity: .6; } }
+
+/* ---------- Type: techno display headings, geometric body ----------
+   Orbitron for headings/labels, Space Grotesk for reading text. Text colours stay light (#e8ecff or brighter)
+   on the dark glass panels so contrast is well above WCAG AA. */
+html[data-site-theme="depth"] body { --sans: var(--d3-body); --mono: var(--d3-head); font-size: 17px; }
+html[data-site-theme="depth"] :is(h1, h2, h3, .hero-name, .premium-header__brand, .eyebrow, .section-kicker, .page-index, .skill-index, .project-tag) { font-family: var(--d3-head); letter-spacing: .04em; }
+html[data-site-theme="depth"] :is(p, li, .intro, .about-copy) { color: #dfe4ff; line-height: 1.75; }
+html[data-site-theme="depth"] :is(.eyebrow, .section-kicker, .project-tag, .skill-index) { font-size: 13px; font-weight: 600; }
+
+/* Readability floor: no text under 13px, and the muted greys inherited from the light palette are lifted to a
+   light lavender so every label keeps at least a 7:1 contrast ratio against the dark glass. */
+html[data-site-theme="depth"] body :is(a, p, span, strong, small, li, label, button, output, em, time) { font-size: max(1em, 13px) !important; }
+html[data-site-theme="depth"] body :is(p, li) { font-size: max(1em, 15px) !important; }
+html[data-site-theme="depth"] :is(.contact-line, .contact-line strong, .footer-note, .footer-bottom, .footer-bottom a, .footer-location, footer small, footer span) { color: #cfd6ff; }
+html[data-site-theme="depth"] :is(.premium-header__nav a, .language-toggle) { font-size: 14px !important; color: #c7cfff; }
+html[data-site-theme="depth"] .project-card p { color: #d3d9ff; }

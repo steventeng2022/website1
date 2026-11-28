@@ -65,3 +65,14 @@ test("mario theme has a playable side-scrolling home with an accessible classic 
   assert.match(css, /html\.mw-game-on main\.home-shell/);
   assert.doesNotMatch(game + css, /\.(mp3|ogg|wav)\b/);
 });
+
+test("each animated theme has its own typeface and a readable text-size floor", async () => {
+  const [layout, mario, depth, abyss] = await Promise.all([read("app/layout.tsx"), read("app/theme-mario.css"), read("app/theme-depth.css"), read("app/theme-abyss.css")]);
+  for (const f of ["Pixelify_Sans", "Orbitron", "Space_Grotesk", "Fredoka", "Nunito"]) assert.match(layout, new RegExp(f));
+  assert.match(mario, /--font-pixel-body/);
+  assert.match(depth, /--font-tech-head/);
+  assert.match(abyss, /--font-sea-head/);
+  for (const css of [mario, depth, abyss]) assert.match(css, /max\(1em, 1[34]px\)/);
+  // Mario no longer sets running text in 7-10px pixel type
+  assert.doesNotMatch(mario, /font: (7|8|9|10)px[^;]*var\(--mw-pixel\)/);
+});
