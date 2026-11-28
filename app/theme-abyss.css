@@ -6,7 +6,8 @@ html[data-site-theme="abyss"] {
   --sea-aqua: #2ee6d6; --sea-foam: #eafcff; --sea-coral: #ff7a8a; --sea-gold: #ffcf5a; --sea-sand: #d9bf86;
   --sea-pod: radial-gradient(130% 120% at 15% 0%, rgb(180 240 255 / .2), rgb(60 170 210 / .08) 38%, rgb(2 30 56 / .52) 100%);
   --sea-edge: rgb(190 245 255 / .34);
-  --sea-round: ui-rounded, "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", var(--sans, sans-serif);
+  --sea-round: var(--font-sea-head, "Fredoka"), ui-rounded, "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", sans-serif;
+  --sea-text: var(--font-sea-body, "Nunito"), "Segoe UI", "Microsoft JhengHei", sans-serif;
   scrollbar-color: #2a8fb0 #04203c;
 }
 html[data-site-theme="abyss"] body { background: #0b5a86; color: var(--ink); }
@@ -156,3 +157,18 @@ html[data-site-theme="abyss"] .character-tabs button { border-radius: 999px; }
 /* main's dark-mode rules recolor .projects/.blog and the footer; the sea decides the color here */
 html[data-site-theme="abyss"] :is(.projects, .blog, .about, .skills) { background: var(--sea-pod) !important; }
 html[data-site-theme="abyss"] :is(.home-shell > footer) { background: linear-gradient(rgb(2 14 30 / 0), rgb(2 14 30 / .55) 40%, rgb(40 32 20 / .7)) !important; }
+
+/* ---------- Type: soft rounded Fredoka headings, friendly Nunito body ----------
+   Foam-white (#eafcff) / white text on the deep-blue pods; the lightest text on the shallow top zone sits on the
+   darkened pod gradient, never directly on bright water. */
+html[data-site-theme="abyss"] body { --sans: var(--sea-text); --mono: var(--sea-round); font-size: 18px; }
+html[data-site-theme="abyss"] :is(p, li, .intro, .about-copy) { color: var(--sea-foam); line-height: 1.75; }
+html[data-site-theme="abyss"] :is(.eyebrow, .section-kicker, .project-tag, .skill-index) { font-size: 14px; font-weight: 500; letter-spacing: .06em; }
+
+/* Readability floor: no text under 13px; text that sits straight on open water gets a deep-blue halo so it stays
+   legible at every depth, and the greys inherited from the light palette are replaced with foam tints. */
+html[data-site-theme="abyss"] body :is(a, p, span, strong, small, li, label, button, output, em, time) { font-size: max(1em, 13px) !important; }
+html[data-site-theme="abyss"] body :is(p, li) { font-size: max(1em, 16px) !important; }
+html[data-site-theme="abyss"] :is(.hero-greeting, .hero-eyebrow, .hero .intro, .hero-bottom a, .text-link) { color: #fff; text-shadow: 0 1px 2px rgb(0 30 60 / .85), 0 0 14px rgb(0 40 80 / .7); }
+html[data-site-theme="abyss"] :is(.contact-line, .contact-line strong, .footer-note, .footer-bottom, .footer-bottom a, .footer-location, footer small, footer span) { color: var(--sea-foam); text-shadow: 0 1px 2px rgb(0 30 60 / .8); }
+html[data-site-theme="abyss"] :is(.premium-header__nav a, .language-toggle) { font-size: 15px !important; font-weight: 600; }
