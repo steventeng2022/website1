@@ -23,7 +23,7 @@ test("mario theme is animated, scoped, and has a runner with easter eggs", async
   const [css, themes, layout, js] = await Promise.all([read("app/theme-mario.css"), read("app/themes.ts"), read("app/layout.tsx"), read("public/mario-world.js")]);
   assert.match(themes, /id: "mario"/);
   assert.match(layout, /theme-mario\.css/);
-  assert.match(layout, /siteTheme\.id === "mario" && <script src="\/mario-world\.js/);
+  assert.match(layout, /siteTheme\.id === "mario" && <><script src="\/mario-world\.js/);
   assert.match(css, /@keyframes mario-clouds/);
   assert.match(css, /@keyframes mario-coin/);
   for (const line of css.split(/\r?\n/).filter(l => /\{\s*$/.test(l) && !/^(\s|@keyframes|@media|\.mw-)/.test(l))) assert.match(line, /^html\[data-site-theme="mario"\]/);
@@ -41,4 +41,27 @@ test("underwater (abyss) theme dives with scroll and keeps links clickable", asy
   assert.doesNotMatch(js, /<script|eval\(|new Function|\.(mp3|ogg|wav)\b/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   for (const line of css.split(/\r?\n/).filter(l => /\{\s*$/.test(l) && !/^(\s|@keyframes|@media|\.sea)/.test(l))) assert.match(line, /^html\[data-site-theme="abyss"\]/);
+});
+
+test("depth (3D) theme is registered, loads its own assets, and degrades safely", async () => {
+  const [themes, layout, css, js] = await Promise.all([read("app/themes.ts"), read("app/layout.tsx"), read("app/theme-depth.css"), read("public/depth-world.js")]);
+  assert.match(themes, /id: "depth"/);
+  assert.match(layout, /theme-depth\.css/);
+  assert.match(layout, /siteTheme\.id === "depth" && <script src="\/depth-world\.js/);
+  for (const needle of [/prefers-reduced-motion/, /isAdmin\(\)/, /innerWidth >= 900/, /d3-flat/, /focusin/, /translate3d/, /scrollToIndex/]) assert.match(js, needle);
+  assert.doesNotMatch(js, /<script|eval\(|new Function/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(css, /html\.d3-on main\.home-shell/);
+  for (const line of css.split(/\r?\n/).filter(l => /\{\s*$/.test(l) && !/^(\s|@keyframes|@media|@supports|\.d3-|html\.d3-on)/.test(l))) assert.match(line, /^html\[data-site-theme="depth"\]/);
+});
+
+test("mario theme has a playable side-scrolling home with an accessible classic fallback", async () => {
+  const [game, css, world, layout] = await Promise.all([read("public/mario-game.js"), read("public/mario-game.css"), read("public/mario-world.js"), read("app/layout.tsx")]);
+  assert.match(layout, /mario-game\.js/);
+  assert.match(world, /window\.__mwKit/);
+  for (const needle of [/prefers-reduced-motion/, /location\.pathname === "\/"/, /cloneNode\(true\)/, /role", "dialog"/, /aria-modal/, /mw-classic/, /tryEnterPipe/, /reachFlag/, /hitBlock/, /Escape/]) assert.match(game, needle);
+  assert.doesNotMatch(game, /innerHTML\s*=\s*(?!"")[^;]*\b(?:src|clone|content)\b/);
+  assert.match(css, /\.mwg-dialog/);
+  assert.match(css, /html\.mw-game-on main\.home-shell/);
+  assert.doesNotMatch(game + css, /\.(mp3|ogg|wav)\b/);
 });

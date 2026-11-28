@@ -16,6 +16,7 @@ import "./premium.css";
 import "./site-header.css";
 import "./theme-mario.css";
 import "./theme-abyss.css";
+import "./theme-depth.css";
 import "./theme.css";
 import "./admin/admin-feedback.css";
 import "./recovery.css";
@@ -81,7 +82,8 @@ export default async function RootLayout({
         <PublicSiteStatus />
         <VisitorTracker />
         {siteTheme.id === "abyss" && <script src="/sea-world.js?v=1" defer />}
-        {siteTheme.id === "mario" && <script src="/mario-world.js?v=1" defer />}
+        {siteTheme.id === "depth" && <script src="/depth-world.js?v=2" defer />}
+        {siteTheme.id === "mario" && <><script src="/mario-world.js?v=2" defer /><script src="/mario-game.js?v=2" defer /></>}
         <MusicPlayer tracks={tracks.map(track=>({id:track.id,title:track.title,artist:track.artist,src:track.audio_url,cover:track.cover_url}))}/>
       </body>
     </DocumentLanguage>
