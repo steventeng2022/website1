@@ -20,8 +20,9 @@ html[data-site-theme="depth"] main { position: relative; z-index: 1; background:
 .d3-s3 { background-image: radial-gradient(2px 2px at 100px 120px, #fff, transparent), radial-gradient(2px 2px at 300px 280px, #ff9be8, transparent); background-size: 480px 480px; opacity: .6; background-position: calc(var(--mx, 0) * -26px) calc(var(--p, 0) * -170px); }
 .d3-glow { position: absolute; left: 50%; top: 34%; width: 90vmax; height: 60vmax; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgb(124 92 255 / .22), rgb(34 211 238 / .06) 60%, transparent); }
 .d3-floor { position: absolute; left: -60%; right: -60%; bottom: -6vh; height: 62vh; transform-origin: 50% 100%; transform: perspective(520px) rotateX(66deg);
-  background: linear-gradient(rgb(34 211 238 / .55) 1px, transparent 1px) 0 calc(var(--p, 0) * 160px) / 100% 64px, linear-gradient(90deg, rgb(124 92 255 / .55) 1px, transparent 1px) calc(var(--mx, 0) * -30px) 0 / 84px 100%;
+  background: linear-gradient(rgb(34 211 238 / .55) 1px, transparent 1px) 0 calc((var(--p, 0) + var(--cp, 0)) * 160px) / 100% 64px, linear-gradient(90deg, rgb(124 92 255 / .55) 1px, transparent 1px) calc(var(--mx, 0) * -30px) 0 / 84px 100%;
   -webkit-mask-image: linear-gradient(transparent, #000 55%); mask-image: linear-gradient(transparent, #000 55%); }
+.d3-warp { position: absolute; inset: 0; width: 100%; height: 100%; }
 .d3-shapes { position: absolute; inset: 0; perspective: 900px; }
 .d3-float { position: absolute; transform: translate3d(calc(var(--mx, 0) * var(--depth, 1) * -22px), calc(var(--my, 0) * var(--depth, 1) * -14px), 0); transition: transform .2s linear; }
 .d3-cube { position: relative; width: var(--s); height: var(--s); transform-style: preserve-3d; animation: d3-spin 30s linear infinite; }

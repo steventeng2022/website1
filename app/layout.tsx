@@ -115,7 +115,7 @@ export default async function RootLayout({
         {siteTheme.id === "mono" && <script src="/mono-world.js?v=1" defer />}
         {siteTheme.id === "forest" && <script src="/forest-world.js?v=1" defer />}
         {siteTheme.id === "abyss" && <script src="/sea-world.js?v=1" defer />}
-        {siteTheme.id === "depth" && <script src="/depth-world.js?v=2" defer />}
+        {siteTheme.id === "depth" && <script src="/depth-world.js?v=4" defer />}
         {siteTheme.id === "mario" && <><script src="/mario-world.js?v=3" defer /><script src="/mario-game.js?v=3" defer /></>}
         <MusicPlayer tracks={tracks.map(track=>({id:track.id,title:track.title,artist:track.artist,src:track.audio_url,cover:track.cover_url}))}/>
       </body>
