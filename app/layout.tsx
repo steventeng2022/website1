@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Press_Start_2P, Pixelify_Sans, Orbitron, Space_Grotesk, Fredoka, Nunito, Fraunces, Lora } from "next/font/google";
+import { Geist, Geist_Mono, Press_Start_2P, Pixelify_Sans, Orbitron, Space_Grotesk, Fredoka, Nunito, Fraunces, Lora, Cormorant_Garamond, IBM_Plex_Sans, Pacifico, Mulish, Bungee, DM_Sans, Playfair_Display, Crimson_Pro, Caveat, VT323, JetBrains_Mono } from "next/font/google";
 import MusicPlayer from "./music-player";
 import VisitorTracker from "./visitor-tracker";
 import PublicSiteStatus from "./public-site-status";
@@ -18,6 +18,11 @@ import "./theme-mario.css";
 import "./theme-abyss.css";
 import "./theme-forest.css";
 import "./theme-depth.css";
+import "./theme-midnight.css";
+import "./theme-ocean.css";
+import "./theme-sunset.css";
+import "./theme-rose.css";
+import "./theme-mono.css";
 import "./theme.css";
 import "./admin/admin-feedback.css";
 import "./recovery.css";
@@ -51,6 +56,17 @@ const seaHead = Fredoka({ variable: "--font-sea-head", subsets: ["latin"], displ
 const seaBody = Nunito({ variable: "--font-sea-body", subsets: ["latin"], display: "swap", preload: false });
 const forestHead = Fraunces({ variable: "--font-forest-head", subsets: ["latin"], display: "swap", preload: false });
 const forestBody = Lora({ variable: "--font-forest-body", subsets: ["latin"], display: "swap", preload: false });
+const nightHead = Cormorant_Garamond({ variable: "--font-night-head", weight: ["400","500","600","700"], subsets: ["latin"], display: "swap", preload: false });
+const nightBody = IBM_Plex_Sans({ variable: "--font-night-body", weight: ["400","500","600"], subsets: ["latin"], display: "swap", preload: false });
+const oceanHead = Pacifico({ variable: "--font-ocean-head", weight: "400", subsets: ["latin"], display: "swap", preload: false });
+const oceanBody = Mulish({ variable: "--font-ocean-body", subsets: ["latin"], display: "swap", preload: false });
+const sunHead = Bungee({ variable: "--font-sun-head", weight: "400", subsets: ["latin"], display: "swap", preload: false });
+const sunBody = DM_Sans({ variable: "--font-sun-body", subsets: ["latin"], display: "swap", preload: false });
+const roseHead = Playfair_Display({ variable: "--font-rose-head", subsets: ["latin"], display: "swap", preload: false });
+const roseBody = Crimson_Pro({ variable: "--font-rose-body", subsets: ["latin"], display: "swap", preload: false });
+const roseHand = Caveat({ variable: "--font-rose-hand", subsets: ["latin"], display: "swap", preload: false });
+const monoHead = VT323({ variable: "--font-mono-head", weight: "400", subsets: ["latin"], display: "swap", preload: false });
+const monoBody = JetBrains_Mono({ variable: "--font-mono-body", subsets: ["latin"], display: "swap", preload: false });
 
 // Google Tag Manager for public pages only: the private studio under /admin is never tagged.
 const googleTagScript = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());var p=location.pathname;if(p!=="/admin"&&p.indexOf("/admin/")!==0){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=GTM-P4HZ4DZ5";document.head.appendChild(s)}`;
@@ -85,13 +101,18 @@ export default async function RootLayout({
     <DocumentLanguage siteTheme={siteTheme.id} siteScheme={siteTheme.id === "classic" ? undefined : siteTheme.scheme} style={custom ? themeStyle(themeSettings.theme, themeSettings.accent) : undefined}>
       <head><script dangerouslySetInnerHTML={{ __html: themeInitScript }} /><script dangerouslySetInnerHTML={{ __html: googleTagScript }} /></head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${pixelFont.variable} ${pixelBody.variable} ${techHead.variable} ${techBody.variable} ${seaHead.variable} ${seaBody.variable} ${forestHead.variable} ${forestBody.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${pixelFont.variable} ${pixelBody.variable} ${techHead.variable} ${techBody.variable} ${seaHead.variable} ${seaBody.variable} ${forestHead.variable} ${forestBody.variable} ${nightHead.variable} ${nightBody.variable} ${oceanHead.variable} ${oceanBody.variable} ${sunHead.variable} ${sunBody.variable} ${roseHead.variable} ${roseBody.variable} ${roseHand.variable} ${monoHead.variable} ${monoBody.variable} antialiased`}
       >
         <ThemeSync />
         <SiteMotion />
         {children}
         <PublicSiteStatus />
         <VisitorTracker />
+        {siteTheme.id === "midnight" && <script src="/midnight-world.js?v=1" defer />}
+        {siteTheme.id === "ocean" && <script src="/ocean-world.js?v=1" defer />}
+        {siteTheme.id === "sunset" && <script src="/sunset-world.js?v=1" defer />}
+        {siteTheme.id === "rose" && <script src="/rose-world.js?v=1" defer />}
+        {siteTheme.id === "mono" && <script src="/mono-world.js?v=1" defer />}
         {siteTheme.id === "forest" && <script src="/forest-world.js?v=1" defer />}
         {siteTheme.id === "abyss" && <script src="/sea-world.js?v=1" defer />}
         {siteTheme.id === "depth" && <script src="/depth-world.js?v=2" defer />}
