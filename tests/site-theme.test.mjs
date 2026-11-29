@@ -40,7 +40,7 @@ test("underwater (abyss) theme dives with scroll and keeps links clickable", asy
   for (const needle of [/--sea-depth/, /prefers-reduced-motion/, /isAdmin\(\)/, /INTERACTIVE/, /releaseWhale/, /openChest/, /KONAMI/, /sessionStorage/]) assert.match(js, needle);
   assert.doesNotMatch(js, /<script|eval\(|new Function|\.(mp3|ogg|wav)\b/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
-  for (const line of css.split(/\r?\n/).filter(l => /\{\s*$/.test(l) && !/^(\s|@keyframes|@media|\.sea)/.test(l))) assert.match(line, /^html\[data-site-theme="abyss"\]/);
+  for (const line of css.split(/\r?\n/).filter(l => /\{\s*$/.test(l) && !/^(\s|@keyframes|@media|\.sea|\.fw)/.test(l))) assert.match(line, /^html\[data-site-theme="abyss"\]/);
 });
 
 test("depth (3D) theme is registered, loads its own assets, and degrades safely", async () => {
@@ -75,4 +75,15 @@ test("each animated theme has its own typeface and a readable text-size floor", 
   for (const css of [mario, depth, abyss]) assert.match(css, /max\(1em, 1[34]px\)/);
   // Mario no longer sets running text in 7-10px pixel type
   assert.doesNotMatch(mario, /font: (7|8|9|10)px[^;]*var\(--mw-pixel\)/);
+});
+
+test("forest theme is a firefly-grove game, scoped, with real links left clickable", async () => {
+  const [themes, layout, css, js] = await Promise.all([read("app/themes.ts"), read("app/layout.tsx"), read("app/theme-forest.css"), read("public/forest-world.js")]);
+  assert.match(themes, /id: "forest"[^\n]*scheme: "dark", animated: true/);
+  assert.match(layout, /theme-forest\.css/);
+  assert.match(layout, /siteTheme\.id === "forest" && <script src="\/forest-world\.js/);
+  for (const needle of [/prefers-reduced-motion/, /isAdmin\(\)/, /INTERACTIVE/, /catchFly/, /function plant/, /function awaken/, /aurorae/, /KONAMI/, /sessionStorage/]) assert.match(js, needle);
+  assert.doesNotMatch(js, /<script|eval\(|new Function|\.(mp3|ogg|wav)\b/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  for (const line of css.split(/\r?\n/).filter(l => /\{\s*$/.test(l) && !/^(\s|@keyframes|@media|\.fw)/.test(l))) assert.match(line, /^html\[data-site-theme="forest"\]/);
 });
