@@ -16,7 +16,7 @@
   const en = () => /[?&]lang=en/.test(location.search);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const mk = (cls, parent, tag) => { const e = document.createElement(tag || "div"); e.className = cls; if (parent) parent.appendChild(e); return e; };
-  const uri = svg => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  const uri = svg => `url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, "%27")}")`;
   const svgWrap = (body, vb) => `<svg xmlns='http://www.w3.org/2000/svg' viewBox='${vb || "0 0 64 64"}'>${body}</svg>`;
   const MAX = 40, KEY = "rose-state", LETTER_MAX = 240;
   let rose = null;
