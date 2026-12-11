@@ -19,7 +19,7 @@ Live site: <https://steventeng.uk> · License: [MIT](LICENSE) · 繁體中文說
 - Portfolio projects, About/Skills/Contact content, experience timeline, friends list
 - Music library and song-request inbox, Discord status settings
 - Site status: traffic, uptime, visitor and admin activity logs
-- **Site themes**: switch the whole site between 7 presets (Classic, Midnight, Ocean, Forest, Sunset, Rose, Mono) and an animated retro platformer-style theme, with an optional custom accent color
+- **Site themes**: switch the whole site between 10 themes, from the plain Classic look to nine that each change the layout, typography and add their own small interactive world (a platformer, a 3D fly-through, an ocean dive, a firefly grove, an observatory, a sailing trip, a road trip, a scrapbook and an ASCII roguelike), with an optional custom accent color
 
 ## Tech stack
 
@@ -90,9 +90,34 @@ Never expose `/admin` without this Access rule.
 
 ## Themes
 
-Themes are defined in `app/themes.ts` (colors as CSS variables applied on `<html>`), stored in D1 (`site_theme`) and changed from **Admin → 網站主題**. The visitor light/dark toggle works with the Classic theme; every other theme fixes its own scheme. The retro platformer theme adds its own stylesheet (`app/theme-mario.css`) and a small script (`public/mario-world.js`) that is only loaded when that theme is active; all of its pixel art is original and drawn in code.
+Themes are defined in `app/themes.ts` (colors as CSS variables applied on `<html>`), stored in D1 (`site_theme`) and changed from **Admin → 網站主題**. The visitor light/dark toggle works with the Classic theme; every other theme fixes its own scheme.
 
-To add a theme, append an entry to `THEMES` in `app/themes.ts`. For extra styling, scope CSS to `html[data-site-theme="your-id"]`.
+Classic is the plain site. Every other theme is a different experience, not a recolor: its own page chrome, typeface, palette and a small game or toy.
+
+| Theme | Idea | What you can do |
+| --- | --- | --- |
+| Super Plumber (retro) | Pixel platformer | Run and jump through the home page |
+| Depth (3D) | Constant forward flight | Warp-speed stars and neon gates stream toward you, scrolling boosts the speed and the pointer steers; sections are glass panels in a tunnel |
+| Underwater | Abyss dive | Bubbles, fish and light that changes with depth as you scroll |
+| Forest | Firefly grove | Catch fireflies, plant trees, pop mushrooms, wake the forest spirit |
+| Midnight | Observatory | Connect stars into five hidden constellations, make wishes on shooting stars |
+| Ocean | Sunny sailing trip | Steer a boat, collect messages in bottles, light the lighthouse |
+| Sunset | Retro road trip | Scroll to drive, collect souvenirs, honk the horn |
+| Rose | Scrapbook and letter desk | Drag stickers onto the page, press wax seals, write a letter (stays local) |
+| Mono | Terminal | Play an ASCII roguelike and run commands such as `cd projects` |
+
+Each themed experience is two files, loaded only while that theme is active:
+
+- `app/theme-<id>.css`: every rule is scoped to `html[data-site-theme="<id>"]`
+- `public/<id>-world.js`: a plain script with no libraries and no audio. It starts after the page has loaded, stops on `/admin`, respects `prefers-reduced-motion`, keeps its pieces `aria-hidden` and never takes over clicks on links, buttons or inputs. Progress is saved in `localStorage` only.
+
+All art is original and drawn in code (SVG, canvas, CSS). Typefaces are loaded with `next/font/google` in `app/layout.tsx` and are only downloaded when the active theme uses them.
+
+To add a theme, append an entry to `THEMES` in `app/themes.ts`. For extra styling, scope CSS to `html[data-site-theme="your-id"]`; for an interactive layer, add a script like the ones above and load it from `app/layout.tsx` when your theme is active.
+
+## Music player
+
+The player lives in the root layout (`app/layout.tsx` → `app/music-player.tsx`, logic in `public/music-player-v27.js`), so client-side navigation never unmounts it and playback continues across pages. The shared playlist comes from the admin library; tracks a visitor adds, plus volume, shuffle and loop settings, are stored in that visitor's `localStorage`. A full page reload starts from the default state (the current track and position are not saved).
 
 ## Project structure
 
@@ -120,7 +145,7 @@ Please report security issues privately via the contact below instead of a publi
 
 - **Code** is released under the [MIT License](LICENSE).
 - **Personal content is not covered by the MIT License**: the author's photos, drawings, logo/icons, text content, blog posts and any uploaded media remain the author's and may not be reused without permission. Replace them in your own fork.
-- Third-party fonts (Geist, Press Start 2P) are used under their own open licenses via Google Fonts.
+- Third-party fonts (Geist, Press Start 2P, Pixelify Sans, Orbitron, Space Grotesk, Fredoka, Nunito, Fraunces, Lora, Cormorant Garamond, IBM Plex Sans, Pacifico, Mulish, Bungee, DM Sans, Playfair Display, Crimson Pro, Caveat, VT323, JetBrains Mono) are used under their own open licenses via Google Fonts.
 - The retro platformer theme is an original homage; it contains no Nintendo artwork, logos or audio. Do not add trademarked sprites or sounds.
 
 ## Contact
@@ -134,7 +159,7 @@ Steven: <steventeng2022@gmail.com> · Discord `steven0925`
 這是 Steven 的個人網站與寫作後台，完全運行在 **Cloudflare Workers + D1 + R2** 上，程式碼以 **MIT 授權開源**。
 
 - **前台**：首頁、作品集、經歷時間軸、Friends、雙語 Blog（搜尋、標籤、分頁、文章密碼鎖）、浮動音樂播放器、Discord 即時狀態卡
-- **後台 `/admin`**（由 Cloudflare Access 保護）：管理文章、作品、經歷、音樂、Discord 狀態、網站流量與紀錄，並可**一鍵更換整個網站的主題**
+- **後台 `/admin`**（由 Cloudflare Access 保護）：管理文章、作品、經歷、音樂、Discord 狀態、網站流量與紀錄，並可**一鍵更換整個網站的主題**：除了經典版，其餘 9 個主題都有自己的版面、字體與小遊戲（平台跳躍、3D 持續前飛、海底潛水、森林螢火蟲、天文台星座、帆船航行、公路旅行、手帳貼紙、ASCII 地城）
 - **自行部署**：需 Node.js 22.13 以上與 Cloudflare 帳號。請先閱讀上方「Make it yours」，把管理員 Email、`wrangler.jsonc` 的資源、個人內容與圖片、GTM 換成自己的
 - **授權注意**：程式碼為 MIT；作者的照片、插圖、Logo、文章與文字內容不在授權範圍內，請在你的 fork 中替換
 
