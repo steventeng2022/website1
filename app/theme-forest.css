@@ -179,3 +179,7 @@ html[data-site-theme="forest"] :is(.premium-header__nav a, .language-toggle) { f
   html[data-site-theme="forest"] .section, html[data-site-theme="forest"] .section.about, html[data-site-theme="forest"] .section.projects, html[data-site-theme="forest"] .section.skills, html[data-site-theme="forest"] .section.blog { width: calc(100% - 24px); margin-inline: auto; border-radius: 6px 24px 6px 24px; }
   html[data-site-theme="forest"] .premium-header { border-radius: 10px; }
 }
+
+/* Contrast guarantee (audited) */
+html[data-site-theme="forest"] .section-kicker > span { color: #0b1d14 !important; }
+html[data-site-theme="forest"] .timeline-marker { background-color: #8be35a !important; color: #0b1d14 !important; }

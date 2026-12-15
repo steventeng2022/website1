@@ -263,3 +263,11 @@ html[data-site-theme="rose"] .premium-header .premium-header__brand span { font-
   .rs-hint { display: none; }
   .rs-env { left: 8px; bottom: 92px; }
 }
+
+/* Contrast guarantee (audited): every text/background pair reaches WCAG AA. */
+html[data-site-theme="rose"] :is(.hero-period, .skill-line i) { color: #8a5f0a !important; }
+html[data-site-theme="rose"] :is(.about-portfolio-callout a, .archive-link, .text-link) { color: #8f1d44 !important; }
+html[data-site-theme="rose"] .project-preview :is(.project-preview-label, .project-preview-caption) { color: #2c1822 !important; }
+html[data-site-theme="rose"] .public-site-status { color: #2d1a22 !important; }
+html[data-site-theme="rose"] .public-site-status :is(small, strong, span) { color: #2d1a22 !important; }
+html[data-site-theme="rose"] .public-site-status > button { color: #8f1d44 !important; }

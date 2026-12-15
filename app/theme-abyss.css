@@ -172,3 +172,16 @@ html[data-site-theme="abyss"] body :is(p, li) { font-size: max(1em, 16px) !impor
 html[data-site-theme="abyss"] :is(.hero-greeting, .hero-eyebrow, .hero .intro, .hero-bottom a, .text-link) { color: #fff; text-shadow: 0 1px 2px rgb(0 30 60 / .85), 0 0 14px rgb(0 40 80 / .7); }
 html[data-site-theme="abyss"] :is(.contact-line, .contact-line strong, .footer-note, .footer-bottom, .footer-bottom a, .footer-location, footer small, footer span) { color: var(--sea-foam); text-shadow: 0 1px 2px rgb(0 30 60 / .8); }
 html[data-site-theme="abyss"] :is(.premium-header__nav a, .language-toggle) { font-size: 15px !important; font-weight: 600; }
+
+/* Contrast guarantee: a dark water tint under every translucent glass layer so highlights never wash the text out. */
+html[data-site-theme="abyss"] :is(.project-card, .portfolio-card, .friend-card, .blog-card, .timeline-content, .discord-status-card, .blog-empty, .portfolio-empty, .intro, .about-portfolio-callout, .skill-grid article, .archive-search__field, .character-stage, .character-stage-top, .character-stage-bottom) { background-color: rgb(3 36 64 / .82) !important; }
+html[data-site-theme="abyss"] :is(.section, .page-intro, .home-shell > footer) { background-color: rgb(3 36 64 / .72) !important; }
+html[data-site-theme="abyss"] .premium-header { background-color: rgb(3 36 64 / .78) !important; }
+html[data-site-theme="abyss"] :is(.section-kicker > span, .technology-list span, .post-tags a:not(.active), .tag-chip, .featured-badge, .portfolio-filters a:not(.active, [aria-current]), .tag-filter a:not(.active, [aria-current])) { background-color: rgb(3 36 64 / .7) !important; }
+html[data-site-theme="abyss"] .timeline-marker { background-color: #bfeaf5 !important; }
+html[data-site-theme="abyss"] :is(.section-kicker, .archive-link, .page-index, .page-index strong, .section-kicker + *, .premium-header__nav > a[aria-current="page"], .intro strong, .about-portfolio-callout strong, .about-portfolio-callout a) { --sea-aqua: #8ff5ea; }
+html[data-site-theme="abyss"] :is(.section-kicker, .archive-link, .page-index, .page-index strong, .premium-header__nav > a[aria-current="page"], .about-portfolio-callout strong, .about-portfolio-callout a, .hero-status-label, .discord-status-card span) { color: #9cf8ee !important; }
+html[data-site-theme="abyss"] .hero-period { color: #ffa8b3 !important; }
+html[data-site-theme="abyss"] .discord-status-card :is(i, .separator) { color: #cfe3ea !important; }
+html[data-site-theme="abyss"] .skill-line i { color: #e3f6ff !important; }
+html[data-site-theme="abyss"] .premium-header__nav > a[aria-current="page"] { background-color: rgb(3 36 64 / .92) !important; }
