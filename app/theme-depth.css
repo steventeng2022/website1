@@ -120,5 +120,5 @@ html[data-site-theme="depth"] :is(.contact-line, .contact-line strong, .footer-n
 html[data-site-theme="depth"] :is(.premium-header__nav a, .language-toggle) { font-size: 14px !important; color: #c7cfff; }
 html[data-site-theme="depth"] .project-card p { color: #d3d9ff; }
 
-/* Contrast guarantee (audited): lighter violet for accent text so it reads on the dark panels. */
-html[data-site-theme="depth"] { --blue: #b3a6ff !important; }
+/* Accent default (#b3a6ff, lighter violet for contrast on dark panels) lives in app/themes.ts,
+   so an admin-chosen accent color can still override it. */
