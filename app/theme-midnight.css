@@ -165,3 +165,5 @@ html[data-site-theme="midnight"] :is(.premium-header__nav a, .language-toggle) {
   .mn-reticle svg, .mn-flash { animation: none; }
   .mn-ruler-val, .mn-moon { transition: none; }
 }
+
+html[data-site-theme="midnight"] .portfolio-placeholder :is(span, strong) { color: #f3eddc !important; }

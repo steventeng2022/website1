@@ -198,3 +198,16 @@ html[data-site-theme="ocean"] :is(.premium-header__nav a, .language-toggle) { fo
   html[data-site-theme="ocean"] .section { width: calc(100% - 24px); margin-inline: auto; border-width: 7px; rotate: none; }
   html[data-site-theme="ocean"] .premium-header { padding: 0 20px; border-radius: 10px; }
 }
+
+/* Contrast guarantee (audited): dark ink on the light panels, including the shared status bar and footer links. */
+html[data-site-theme="ocean"] .primary-button { background: #c63b2a !important; color: #fff !important; }
+html[data-site-theme="ocean"] .skill-line i { color: #2d4f63 !important; }
+html[data-site-theme="ocean"] :is(.hero-scroll-link, .hero-bottom a, .search-label, .archive-search__field label, label) { color: #3d5b6d !important; }
+html[data-site-theme="ocean"] :is(.footer-links a, .home-shell > footer a, .portfolio-footer a, .friends-footer a, .about-portfolio-callout a) { color: #06283d !important; }
+html[data-site-theme="ocean"] :is(.portfolio-placeholder, .about-portfolio-callout, .page-intro) :is(span, strong) { color: #0a5f80 !important; }
+html[data-site-theme="ocean"] .portfolio-placeholder :is(span, strong) { color: #0a5f80 !important; }
+html[data-site-theme="ocean"] .timeline-time, html[data-site-theme="ocean"] .timeline-content time, html[data-site-theme="ocean"] .timeline-content time + span, html[data-site-theme="ocean"] .timeline-meta :is(time, span) { color: #a42415 !important; }
+html[data-site-theme="ocean"] .public-site-status { color: #0f2a3a !important; background: #fffdf6 !important; border-color: #cfe0e9 !important; }
+html[data-site-theme="ocean"] .public-site-status :is(strong, small, span) { color: #0f2a3a !important; }
+html[data-site-theme="ocean"] .public-site-status > button { color: #0a5f80 !important; }
+html[data-site-theme="ocean"] .timeline-date :is(time, span) { color: #a42415 !important; }

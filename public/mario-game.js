@@ -18,7 +18,7 @@
   function addCss() {
     if (document.getElementById("mwg-css")) return;
     const l = document.createElement("link");
-    l.id = "mwg-css"; l.rel = "stylesheet"; l.href = "/mario-game.css?v=3";
+    l.id = "mwg-css"; l.rel = "stylesheet"; l.href = "/mario-game.css?v=4";
     document.head.appendChild(l);
   }
 

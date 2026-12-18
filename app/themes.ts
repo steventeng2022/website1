@@ -31,7 +31,7 @@ export const THEMES: ThemeDef[] = [
   { id: "abyss", name_zh: "海底世界", name_en: "Underwater", scheme: "dark", animated: true,
     vars: { paper: "#0b5a86", ink: "#eafcff", blue: "#2ee6d6", line: "#2f86aa", muted: "#a9dcee", surface: "#0e4a6f", surface2: "#115a82", surface3: "#166c97" } },
   { id: "depth", name_zh: "3D 立體空間", name_en: "Depth (3D)", scheme: "dark", animated: true,
-    vars: { paper: "#070b1e", ink: "#e8ecff", blue: "#7c5cff", line: "#26305f", muted: "#9aa3d6", surface: "#101736", surface2: "#151d44", surface3: "#1c2655" } },
+    vars: { paper: "#070b1e", ink: "#e8ecff", blue: "#b3a6ff", line: "#26305f", muted: "#9aa3d6", surface: "#101736", surface2: "#151d44", surface3: "#1c2655" } },
 ];
 
 export const DEFAULT_THEME: ThemeId = "classic";
