@@ -106,10 +106,10 @@ Classic is the plain site. Every other theme is a different experience, not a re
 | Rose | Scrapbook and letter desk | Drag stickers onto the page, press wax seals, write a letter (stays local) |
 | Mono | Terminal | Play an ASCII roguelike and run commands such as `cd projects` |
 
-Each themed experience is two files, loaded only while that theme is active:
+Each themed experience is a stylesheet plus a script, loaded only while that theme is active:
 
 - `app/theme-<id>.css`: every rule is scoped to `html[data-site-theme="<id>"]`
-- `public/<id>-world.js`: a plain script with no libraries and no audio. It starts after the page has loaded, stops on `/admin`, respects `prefers-reduced-motion`, keeps its pieces `aria-hidden` and never takes over clicks on links, buttons or inputs. Progress is saved in `localStorage` only.
+- `public/<id>-world.js` (Underwater uses `public/sea-world.js`; Mario adds `public/mario-game.js` and `public/mario-game.css` for the platformer): a plain script with no libraries and no audio. It starts after the page has loaded, stays off `/admin` (except Mario's, which still runs there), respects `prefers-reduced-motion`, keeps its pieces `aria-hidden` and never takes over clicks on links, buttons or inputs. Progress is saved in `localStorage` only.
 
 All art is original and drawn in code (SVG, canvas, CSS). Typefaces are loaded with `next/font/google` in `app/layout.tsx` and are only downloaded when the active theme uses them.
 
