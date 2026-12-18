@@ -61,7 +61,7 @@ html[data-site-theme="mario"] body::after {
 .mw-star { left: 0; bottom: 16px; width: 30px; height: 30px; z-index: 3; background: no-repeat center / 100% 100%; image-rendering: pixelated; }
 .mw-coin { width: 20px; height: 26px; z-index: 3; border-radius: 50%; background: var(--mario-yellow); border: 2px solid #8a6200; box-shadow: inset -4px 0 0 #e0a800, inset 3px 0 0 #ffe96b; animation: mw-spin 1s ease-in-out infinite; }
 @keyframes mw-spin { 50% { transform: scaleX(.25); } }
-.mw-pop { z-index: 6; white-space: nowrap; color: #fff; font: 16px var(--mw-label); text-shadow: 2px 2px 0 #000; }
+.mw-pop { z-index: 6; white-space: nowrap; color: #fff; font: 16px var(--mw-label); text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 3px 0 #000; }
 .mw-pop-up { color: #4be07a; }
 .mw-pop-coin { color: var(--mario-yellow); }
 .mw-spark { z-index: 6; width: 6px; height: 6px; }
@@ -204,7 +204,7 @@ html[data-site-theme="mario"] .theme-card { border-radius: 0; }
 
 /* ---------- Inner pages: each one is its own world ---------- */
 html[data-site-theme="mario"] .page-intro { position: relative; border-bottom: 4px solid #000; }
-html[data-site-theme="mario"] .page-intro h1 { color: #fff; font-size: clamp(26px, 4.6vw, 60px); line-height: 1.3; letter-spacing: 0; text-shadow: 4px 4px 0 #1b1f3b; }
+html[data-site-theme="mario"] .page-intro h1 { color: #fff; font-size: clamp(26px, 4.6vw, 60px); line-height: 1.3; letter-spacing: 0; text-shadow: -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000, 0 4px 0 #000, 5px 5px 0 #1b1f3b; }
 html[data-site-theme="mario"] .page-heading-meta .eyebrow, html[data-site-theme="mario"] .page-index { color: #fff; font: 16px var(--mw-label); text-shadow: 2px 2px 0 #000; }
 html[data-site-theme="mario"] :is(.page-intro-footer > p, .portfolio-hero-bottom > p, .experience-hero > p:last-child, .friends-intro) { max-width: 640px; padding: 14px 16px; border: 4px solid #000; background: #fff; color: #1b1f3b; font: 400 14px/1.8 var(--sans); box-shadow: 5px 5px 0 #000; }
 html[data-site-theme="mario"] .page-count > strong { color: var(--mario-yellow); font: 34px var(--mw-pixel); text-shadow: 3px 3px 0 #000; }
@@ -289,3 +289,7 @@ html[data-site-theme="mario"] :is(.premium-header__nav a, .premium-header__conta
 html[data-site-theme="mario"] :is(strong, b, label, output, span, small, a, .music-player__artist, .music-player__title) { font-size: max(1em, 14px); }
 html[data-site-theme="mario"] :is(.portfolio-count, .section-count, .count) { font-size: 16px; }
 html[data-site-theme="mario"] body :is(strong, small, b, span, a, label, output, p) { font-size: max(1em, 14px) !important; }
+/* Contrast guarantee (audited): dark red on light cards, outlined white/yellow on the sky. */
+html[data-site-theme="mario"] :is(.portfolio-placeholder span, .portfolio-placeholder strong, .read-link) { color: #a50f0c !important; }
+html[data-site-theme="mario"] :is(.page-index strong, .eyebrow strong) { text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 3px 0 #000; }
+html[data-site-theme="mario"] main label { color: #1b1f3b !important; opacity: 1 !important; }

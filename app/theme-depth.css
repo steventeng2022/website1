@@ -119,3 +119,10 @@ html[data-site-theme="depth"] body :is(p, li) { font-size: max(1em, 15px) !impor
 html[data-site-theme="depth"] :is(.contact-line, .contact-line strong, .footer-note, .footer-bottom, .footer-bottom a, .footer-location, footer small, footer span) { color: #cfd6ff; }
 html[data-site-theme="depth"] :is(.premium-header__nav a, .language-toggle) { font-size: 14px !important; color: #c7cfff; }
 html[data-site-theme="depth"] .project-card p { color: #d3d9ff; }
+
+/* Accent default (#b3a6ff, lighter violet for contrast on dark panels) lives in app/themes.ts,
+   so an admin-chosen accent color can still override it. */
+
+/* White text on the accent: use a fixed deep violet so it stays readable with the light default
+   accent and with any admin-chosen accent color. */
+html[data-site-theme="depth"] :is(.hero-photo span, .discord-avatar-fallback, .language-toggle:hover, .character-tabs button:is(:hover, .active)) { background: #3a22a8; color: #fff; }
