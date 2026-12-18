@@ -185,3 +185,4 @@ html[data-site-theme="abyss"] .hero-period { color: #ffa8b3 !important; }
 html[data-site-theme="abyss"] .discord-status-card :is(i, .separator) { color: #cfe3ea !important; }
 html[data-site-theme="abyss"] .skill-line i { color: #e3f6ff !important; }
 html[data-site-theme="abyss"] .premium-header__nav > a[aria-current="page"] { background-color: rgb(3 36 64 / .92) !important; }
+html[data-site-theme="abyss"] :is(.hero-photo span, .discord-avatar-fallback) { background: #04364f; color: #fff; }
