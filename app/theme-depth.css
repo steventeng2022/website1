@@ -103,7 +103,8 @@ html.d3-on .public-site-status { display: none; }
 .d3-toggle { position: fixed; right: 18px; bottom: 18px; z-index: 400; padding: 10px 14px; border: 1px solid var(--d3-edge); border-radius: 999px; background: rgb(10 15 42 / .8); color: #fff; font: 600 12px var(--sans, sans-serif); cursor: pointer; backdrop-filter: blur(10px); box-shadow: 0 0 24px rgb(124 92 255 / .35); }
 .d3-toggle:hover { border-color: var(--d3-cyan); }
 @media (prefers-reduced-motion: reduce) { .d3-cube, .d3-ring { animation: none; } .d3-float { transition: none; } }
-@media (max-width: 899px) { .d3-floor { height: 40vh; } .d3-shapes { opacity: .6; } }
+.d3-still .d3-warp { display: none; }
+@media (max-width: 899px) { .d3-floor { height: 40vh; } .d3-shapes { opacity: .6; } .d3-warp { opacity: .35; } }
 
 /* ---------- Type: techno display headings, geometric body ----------
    Orbitron for headings/labels, Space Grotesk for reading text. Text colours stay light (#e8ecff or brighter)

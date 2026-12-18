@@ -17,7 +17,7 @@
   const mk = (cls, parent, tag) => { const e = document.createElement(tag || "div"); e.className = cls; if (parent) parent.appendChild(e); return e; };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
-  let bg = null, fly = null, toggle = null, raf = 0, last = 0, warp = null, cruise = 0, lastY = 0, boost = 0;
+  let bg = null, fly = null, toggle = null, raf = 0, last = 0, warp = null, cruise = 0, lastY = 0, boost = 0, still = false;
 
   // ---------- 3D backdrop (all public pages) ----------
   function makeBg() {
@@ -180,6 +180,9 @@
     if (!isOn()) { teardown(); return; }
     if (!bg && !isAdmin()) bg = makeBg();
     if (bg && isAdmin()) { if (warp) { warp.stop(); warp = null; } bg.remove(); bg = null; }
+    // 2D mode is also the "stop the motion" switch: the forward flight pauses and its canvas is hidden.
+    still = flat();
+    if (bg) bg.classList.toggle("d3-still", still);
     const home = location.pathname === "/" && !reduce && !flat() && innerWidth >= 900 ? homeSections() : null;
     if (home && !fly) fly = startFly(home.main, home.secs);
     else if (!home && fly) { fly.stop(); fly = null; }
@@ -198,8 +201,7 @@
     const vy = Math.abs(scrollY - lastY) / Math.max(dt, 0.001); lastY = scrollY;
     boost += (Math.min(5, vy / 900) - boost) * Math.min(1, dt * 3);
     const speed = 0.6 + boost;
-    cruise += dt * speed * 1.4;
-    if (warp) warp.draw(dt, speed);
+    if (!still) { cruise += dt * speed * 1.4; if (warp) warp.draw(dt, speed); }
     if (bg) { bg.style.setProperty("--cp", cruise.toFixed(3)); bg.style.setProperty("--mx", pointer.sx.toFixed(3)); bg.style.setProperty("--my", pointer.sy.toFixed(3)); bg.style.setProperty("--p", p.toFixed(3)); }
     raf = requestAnimationFrame(loop);
   }
