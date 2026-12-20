@@ -189,3 +189,8 @@ html[data-site-theme]:not([data-site-theme="classic"]) .about-portfolio-callout 
 .hud-dodge, .hud-dodge * { pointer-events: none !important; }
 .hud-dodge { opacity: .28 !important; transition: opacity .2s; }
 @media (prefers-reduced-motion: reduce) { .hud-dodge { transition: none; } }
+
+/* The dark-mode header rules above (:root[data-theme="dark"] .premium-header ...) outrank the themes' own header styles:
+   on wide screens they painted the inline nav as a solid block of page colour inside the themed header. The nav only
+   needs a background when it collapses into a dropdown (<= 1100px). */
+@media (min-width: 1101px) { html[data-site-theme]:not([data-site-theme="classic"]) .premium-header .premium-header__nav { background: transparent; } }
