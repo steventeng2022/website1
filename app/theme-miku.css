@@ -1,0 +1,143 @@
+/* "Miku" theme: a cute colour explosion in the twin-tail teal-and-pink palette of a virtual idol concert (an original
+   fan homage: no character artwork, logos or audio). The page is a pastel candy sky with polka dots and drifting colour
+   blobs; every section is a glossy sticker card with a candy-coloured outline. Clicking empty space bursts confetti
+   (notes, stars, hearts, little leeks); catch 39 floating notes for a "39 fever" colour storm. The game layer (.mk*)
+   is created by /miku-world.js only when this theme is active. Page rules are scoped to html[data-site-theme="miku"].
+   Motion respects prefers-reduced-motion. */
+html[data-site-theme="miku"] {
+  --mk-teal: #39c5bb; --mk-teal-dark: #0e7a74; --mk-pink: #ff5fae; --mk-pink-dark: #c2186f; --mk-yellow: #ffd84d; --mk-lilac: #a98bff; --mk-sky: #7fd4ff; --mk-ink: #10343a;
+  --mk-edge: #10343a;
+  --mk-head: var(--font-miku-head, "M PLUS Rounded 1c"), "Arial Rounded MT Bold", "Microsoft JhengHei", sans-serif;
+  --mk-text: var(--font-sea-body, "Nunito"), "Segoe UI", "Microsoft JhengHei", sans-serif;
+  scrollbar-color: var(--mk-teal) #e9fffb;
+}
+html[data-site-theme="miku"] body { background: #f2fffd; color: var(--mk-ink); --sans: var(--mk-text); --mono: var(--mk-head); font-size: 18px; }
+html[data-site-theme="miku"] ::selection { background: var(--mk-pink); color: #fff; }
+html[data-site-theme="miku"] main { position: relative; z-index: 1; background: none; }
+
+/* ---------- candy sky (built by miku-world.js) ---------- */
+.mk { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.mk-sky { position: absolute; inset: -10%; background: linear-gradient(125deg, #c9fff6 0%, #ffe0f1 30%, #fff6c9 55%, #e4dcff 78%, #c9f1ff 100%); background-size: 200% 200%; animation: mk-drift 24s ease-in-out infinite alternate; }
+.mk-dots { position: absolute; inset: 0; background-image: radial-gradient(circle, rgb(57 197 187 / .22) 3px, transparent 4px), radial-gradient(circle, rgb(255 95 174 / .18) 3px, transparent 4px); background-size: 46px 46px, 46px 46px; background-position: 0 0, 23px 23px; }
+.mk-blob { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(60px); opacity: .45; animation: mk-float 26s ease-in-out infinite alternate; }
+.mk-b1 { left: -14vmax; top: -12vmax; background: #39c5bb; }
+.mk-b2 { right: -16vmax; top: 18vh; background: #ff5fae; animation-delay: -8s; }
+.mk-b3 { left: 20vw; bottom: -22vmax; background: #ffd84d; animation-delay: -15s; }
+.mk-fx { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk-fever .mk-sky { animation: mk-drift 24s ease-in-out infinite alternate, mk-hue 1.6s linear infinite; }
+.mk-fever .mk-blob { opacity: .7; }
+@keyframes mk-drift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes mk-float { from { transform: translate(0, 0) scale(1); } to { transform: translate(8vw, 6vh) scale(1.15); } }
+@keyframes mk-hue { to { filter: hue-rotate(360deg) saturate(1.4); } }
+
+/* ---------- game UI ---------- */
+.mk-ui { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+.mk-count { position: absolute; right: 16px; bottom: 18px; padding: 8px 14px; border: 3px solid #10343a; border-radius: 999px; background: #fff; color: #10343a; font: 800 15px/1.2 var(--mk-text, sans-serif); box-shadow: 4px 4px 0 #ff5fae; }
+.mk-count b { color: #0e7a74; }
+.mk-toast { position: absolute; left: 50%; top: 96px; max-width: min(440px, 88vw); padding: 12px 20px; border: 3px solid #10343a; border-radius: 20px; background: #fff; color: #10343a; font: 800 16px/1.45 var(--mk-text, sans-serif); text-align: center; box-shadow: 5px 5px 0 #39c5bb; transform: translate(-50%, -16px) scale(.9); opacity: 0; transition: opacity .25s, transform .25s; }
+.mk-toast-on { opacity: 1; transform: translate(-50%, 0) scale(1); }
+
+/* ---------- header: a glossy candy pill ---------- */
+html[data-site-theme="miku"] .premium-header { position: sticky; top: 12px; z-index: 60; width: min(1080px, 94vw); max-width: none; margin: 14px auto 0; padding: 0 22px; border: 3px solid var(--mk-edge); border-radius: 999px; background: linear-gradient(#ffffff, #e9fffb) !important; box-shadow: 0 6px 0 var(--mk-teal), 0 6px 0 3px var(--mk-edge), 0 18px 30px rgb(16 52 58 / .18); }
+html[data-site-theme="miku"] .premium-header__inner { border-bottom: 0; min-height: 64px; }
+html[data-site-theme="miku"] .premium-header .premium-header__brand { color: var(--mk-ink); font-family: var(--mk-head); font-weight: 800; }
+html[data-site-theme="miku"] .premium-header__brand span { color: var(--mk-pink-dark); }
+html[data-site-theme="miku"] .premium-header .premium-header__nav > a { color: var(--mk-ink); padding-inline: 14px; border-radius: 999px; font-weight: 800; transition: background .2s, transform .2s; }
+html[data-site-theme="miku"] .premium-header .premium-header__nav > a::after { display: none; }
+html[data-site-theme="miku"] .premium-header .premium-header__nav > a:hover { background: #d7fbf6; transform: translateY(-2px) rotate(-2deg); }
+html[data-site-theme="miku"] .premium-header .premium-header__nav > a[aria-current="page"] { background: #ffe0f1; box-shadow: inset 0 0 0 2px var(--mk-pink-dark); }
+html[data-site-theme="miku"] .premium-header .premium-header__nav > .premium-header__contact { background: var(--mk-pink-dark); border: 2px solid var(--mk-edge); color: #fff; }
+html[data-site-theme="miku"] .premium-header__theme { display: none; }
+
+/* ---------- type ---------- */
+html[data-site-theme="miku"] :is(h1, h2, h3, .hero-name, .page-intro h1) { font-family: var(--mk-head); font-weight: 800; letter-spacing: .01em; color: var(--mk-ink); }
+html[data-site-theme="miku"] :is(p, li, .intro, .about-copy, .section-heading p, .footer-note, .page-intro-footer > p, .portfolio-hero-bottom > p, .friends-intro, .experience-hero > p:last-child) { color: #1d4148; line-height: 1.8; }
+html[data-site-theme="miku"] :is(.eyebrow, .section-kicker, .page-index, .skill-index, .project-tag) { color: var(--mk-pink-dark); font-family: var(--mk-head); font-size: 14px; font-weight: 800; letter-spacing: .06em; }
+html[data-site-theme="miku"] .hero-greeting { color: var(--mk-teal-dark); }
+html[data-site-theme="miku"] .hero h1 { color: var(--mk-ink); text-shadow: 3px 3px 0 #fff, 6px 6px 0 rgb(57 197 187 / .55); }
+html[data-site-theme="miku"] .hero-period { color: var(--mk-pink-dark); }
+html[data-site-theme="miku"] em { font-style: normal; color: var(--mk-pink-dark); }
+html[data-site-theme="miku"] :is(.text-link, .archive-link, .read-link) { color: var(--mk-teal-dark); font-weight: 800; }
+html[data-site-theme="miku"] .hero .intro { padding: 12px 16px; border: 3px solid var(--mk-edge); border-radius: 18px; background: rgb(255 255 255 / .9); }
+
+/* ---------- sections: sticker cards in rotating candy colours ---------- */
+html[data-site-theme="miku"] .hero { background: none; }
+html[data-site-theme="miku"] :is(.section, .page-intro, .article) { position: relative; margin: 46px auto; width: min(1180px, calc(100% - clamp(24px, 6vw, 96px))); border: 3px solid var(--mk-edge); border-radius: 32px; background: rgb(255 255 255 / .94) !important; box-shadow: 10px 10px 0 var(--mk-c, var(--mk-teal)), 10px 10px 0 3px var(--mk-edge); }
+html[data-site-theme="miku"] .page-intro { margin-top: 30px; }
+html[data-site-theme="miku"] .article { padding: clamp(22px, 4vw, 48px); }
+html[data-site-theme="miku"] .section.about { --mk-c: var(--mk-teal); }
+html[data-site-theme="miku"] .section.projects { --mk-c: var(--mk-pink); }
+html[data-site-theme="miku"] .section.skills { --mk-c: var(--mk-yellow); }
+html[data-site-theme="miku"] .section.blog { --mk-c: var(--mk-lilac); }
+html[data-site-theme="miku"] :is(.section, .page-intro)::before { content: "♪"; position: absolute; right: 28px; top: -26px; display: grid; place-items: center; width: 48px; height: 48px; border: 3px solid var(--mk-edge); border-radius: 50%; background: var(--mk-c, var(--mk-teal)); color: #10343a; font: 900 24px/1 var(--mk-head); transform: rotate(12deg); pointer-events: none; }
+/* main's dark-mode rules recolor these blocks; the theme decides the color here */
+html[data-site-theme="miku"] :is(.projects, .blog, .about, .skills) { background: rgb(255 255 255 / .94) !important; }
+html[data-site-theme="miku"] .section-kicker > span { border: 2px solid var(--mk-edge); border-radius: 50%; color: #fff; background: var(--mk-pink-dark); font-weight: 800; }
+
+/* ---------- photo: a heart-candy frame ---------- */
+html[data-site-theme="miku"] .hero-photo { border: 6px solid var(--mk-edge); border-radius: 40px; background: linear-gradient(135deg, var(--mk-teal), var(--mk-pink)); box-shadow: 12px 12px 0 var(--mk-yellow), 12px 12px 0 3px var(--mk-edge); }
+html[data-site-theme="miku"] .hero-photo img { border-radius: 32px; }
+html[data-site-theme="miku"] .character-stage { border: 3px solid var(--mk-edge); border-radius: 32px; background: linear-gradient(160deg, #e9fffb, #ffe9f5) !important; box-shadow: 10px 10px 0 var(--mk-lilac), 10px 10px 0 3px var(--mk-edge); }
+html[data-site-theme="miku"] :is(.stage-depth-grid, .character-orbit, .stage-cube) { display: none; }
+html[data-site-theme="miku"] .stage-sphere { background: radial-gradient(circle at 34% 30%, #fff, #7ff0e6 40%, var(--mk-teal)); border: 3px solid var(--mk-edge); box-shadow: none; }
+html[data-site-theme="miku"] .stage-ring { border-color: var(--mk-pink); }
+html[data-site-theme="miku"] :is(.character-stage-top, .character-stage-bottom, .character-note) { color: var(--mk-ink); }
+
+/* ---------- cards, buttons, tags ---------- */
+html[data-site-theme="miku"] .primary-button { border: 3px solid var(--mk-edge); border-radius: 999px; color: #fff !important; font-weight: 800; background: linear-gradient(135deg, var(--mk-teal-dark), #0b6a8a) !important; box-shadow: 5px 5px 0 var(--mk-pink), 5px 5px 0 3px var(--mk-edge); transition: transform .15s, box-shadow .15s; }
+html[data-site-theme="miku"] .primary-button:hover { transform: translate(-2px, -3px) rotate(-1deg); box-shadow: 8px 8px 0 var(--mk-pink), 8px 8px 0 3px var(--mk-edge); }
+html[data-site-theme="miku"] .primary-button:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--mk-pink), 1px 1px 0 3px var(--mk-edge); }
+html[data-site-theme="miku"] :is(.project-card, .portfolio-card, .friend-card, .blog-card, .timeline-content, .discord-status-card, .blog-empty, .portfolio-empty, .about-portfolio-callout, .archive-search__field) { border: 3px solid var(--mk-edge); border-radius: 24px; background: #fff; color: var(--mk-ink); box-shadow: 6px 6px 0 var(--mk-c, var(--mk-teal)); transition: transform .2s, box-shadow .2s; }
+html[data-site-theme="miku"] :is(.project-card, .portfolio-card.has-link, .friend-card, .blog-card):hover { color: var(--mk-ink); background: #fff; transform: translate(-3px, -5px) rotate(-.6deg); box-shadow: 10px 12px 0 var(--mk-pink); }
+html[data-site-theme="miku"] :is(.project-card p, .blog-card > p, .portfolio-card-copy > p, .friend-card-copy > p:last-child, .timeline-content > p:not(.project-tag)) { color: #2a4d54; }
+html[data-site-theme="miku"] :is(.project-card h3, .blog-card h3, .portfolio-card-copy h2) { color: var(--mk-ink); }
+html[data-site-theme="miku"] :is(.project-preview, .portfolio-media) { border-radius: 20px 20px 0 0; background: repeating-linear-gradient(135deg, #39c5bb 0 16px, #4fd3c9 16px 32px); color: #10343a; border-color: transparent; }
+html[data-site-theme="miku"] .project-card:nth-child(3n+2) :is(.project-preview) { background: repeating-linear-gradient(135deg, #ff8cc6 0 16px, #ffa3d1 16px 32px); }
+html[data-site-theme="miku"] .project-card:nth-child(3n) :is(.project-preview) { background: repeating-linear-gradient(135deg, #ffd84d 0 16px, #ffe27a 16px 32px); }
+html[data-site-theme="miku"] .project-preview :is(.project-preview-label, .project-preview-caption, span, strong) { color: #10343a; }
+html[data-site-theme="miku"] .skill-grid { border: 0; gap: 22px; }
+html[data-site-theme="miku"] .skill-grid article { min-height: 0; padding: 28px 24px; border: 3px solid var(--mk-edge); border-radius: 28px; background: #fff; color: var(--mk-ink); box-shadow: 6px 6px 0 var(--mk-teal); transition: transform .2s; }
+html[data-site-theme="miku"] .skill-grid article:nth-child(4n+2) { box-shadow: 6px 6px 0 var(--mk-pink); }
+html[data-site-theme="miku"] .skill-grid article:nth-child(4n+3) { box-shadow: 6px 6px 0 var(--mk-yellow); }
+html[data-site-theme="miku"] .skill-grid article:nth-child(4n) { box-shadow: 6px 6px 0 var(--mk-lilac); }
+html[data-site-theme="miku"] .skill-grid article:hover { transform: translateY(-6px) rotate(1deg); color: var(--mk-ink); background: #fff; }
+html[data-site-theme="miku"] .skill-grid article > p:last-child { color: #2a4d54; }
+html[data-site-theme="miku"] .skill-index { color: var(--mk-pink-dark); }
+html[data-site-theme="miku"] :is(.technology-list span, .post-tags a, .tag-chip, .featured-badge) { border: 2px solid var(--mk-edge); border-radius: 999px; background: #d7fbf6; color: var(--mk-ink); }
+html[data-site-theme="miku"] :is(.portfolio-filters a, .tag-filter a) { border: 2px solid var(--mk-edge); border-radius: 999px; background: #fff; color: var(--mk-ink); }
+html[data-site-theme="miku"] :is(.portfolio-filters a, .tag-filter a):is(.active, [aria-current], :hover) { background: var(--mk-pink-dark); color: #fff; }
+html[data-site-theme="miku"] .timeline::before { width: 6px; background: repeating-linear-gradient(var(--mk-teal) 0 14px, var(--mk-pink) 14px 28px, var(--mk-yellow) 28px 42px); }
+html[data-site-theme="miku"] .timeline-marker { border: 3px solid var(--mk-edge); background: var(--mk-teal); color: #10343a; box-shadow: 3px 3px 0 var(--mk-edge); }
+html[data-site-theme="miku"] .timeline-date { color: var(--mk-pink-dark); }
+html[data-site-theme="miku"] :is(input, textarea, select) { border: 3px solid var(--mk-edge); border-radius: 14px; background: #fff; color: var(--mk-ink); }
+
+/* White text on the accent: a fixed deep teal keeps these readable with any admin accent colour. */
+html[data-site-theme="miku"] :is(.hero-photo span, .discord-avatar-fallback, .language-toggle:hover, .character-tabs button:is(:hover, .active), .status.published, .visibility-button:hover, .admin-nav a:is(:hover, .active), .admin-stat-card:hover, .admin-quick-actions a:hover, .markdown-topbar button:is(:hover, .active), .archive-search__field button:hover) { background: var(--mk-teal-dark); color: #fff; }
+html[data-site-theme="miku"] .hero-photo span { border-radius: 14px 0 32px 0; }
+
+/* ---------- footer: a stage ---------- */
+html[data-site-theme="miku"] :is(.home-shell > footer, .portfolio-footer, .friends-footer) { margin-top: 70px; padding-bottom: 110px; border-top: 3px solid var(--mk-edge); border-radius: 40px 40px 0 0; background: linear-gradient(90deg, #39c5bb, #ff5fae, #ffd84d, #a98bff, #39c5bb) top / 100% 10px no-repeat, #fff !important; color: var(--mk-ink); }
+html[data-site-theme="miku"] footer h2 { color: var(--mk-ink); }
+html[data-site-theme="miku"] .contact-links .contact-line { border-color: rgb(16 52 58 / .2); }
+html[data-site-theme="miku"] .contact-line > span { color: var(--mk-pink-dark); }
+html[data-site-theme="miku"] :is(.contact-line, .contact-line strong, .footer-note, .footer-bottom, .footer-bottom a, .footer-location, footer small, footer span) { color: var(--mk-ink); }
+html[data-site-theme="miku"] .public-site-status { border: 2px solid var(--mk-edge); background: #fff; color: var(--mk-ink); }
+html[data-site-theme="miku"] .article-body { color: #1d4148; }
+html[data-site-theme="miku"] .article-lead { color: #2a4d54; }
+
+/* ---------- readability floor ---------- */
+html[data-site-theme="miku"] body :is(a, p, span, strong, small, li, label, button, output, em, time) { font-size: max(1em, 14px) !important; }
+html[data-site-theme="miku"] body :is(p, li) { font-size: max(1em, 17px) !important; }
+html[data-site-theme="miku"] :is(.premium-header__nav a, .language-toggle) { font-size: 15px !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-sky, .mk-blob, .mk-fever .mk-sky { animation: none; }
+  .mk-toast { transition: none; }
+  html[data-site-theme="miku"] :is(.project-card, .portfolio-card.has-link, .friend-card, .blog-card, .skill-grid article, .primary-button) { transition: none; }
+}
+@media (max-width: 700px) {
+  html[data-site-theme="miku"] :is(.section, .page-intro, .article) { width: calc(100% - 28px); margin-inline: auto; padding-inline: 18px; border-radius: 24px; box-shadow: 6px 6px 0 var(--mk-c, var(--mk-teal)), 6px 6px 0 3px var(--mk-edge); }
+  html[data-site-theme="miku"] .premium-header { border-radius: 24px; }
+  .mk-count { right: 10px; bottom: 12px; font-size: 13px; }
+  .mk-blob { filter: blur(40px); }
+}
