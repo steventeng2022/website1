@@ -1,6 +1,6 @@
 // Single source of truth for site themes. The active theme is applied as CSS
 // variables on <html>, overriding the defaults declared in globals.css/premium.css.
-export type ThemeId = "classic" | "midnight" | "ocean" | "forest" | "sunset" | "rose" | "mono" | "mario" | "depth" | "abyss";
+export type ThemeId = "classic" | "midnight" | "ocean" | "forest" | "sunset" | "rose" | "mono" | "mario" | "depth" | "abyss" | "christmas" | "miku";
 
 export type ThemeDef = {
   id: ThemeId;
@@ -32,6 +32,10 @@ export const THEMES: ThemeDef[] = [
     vars: { paper: "#0b5a86", ink: "#eafcff", blue: "#2ee6d6", line: "#2f86aa", muted: "#a9dcee", surface: "#0e4a6f", surface2: "#115a82", surface3: "#166c97" } },
   { id: "depth", name_zh: "3D 立體空間", name_en: "Depth (3D)", scheme: "dark", animated: true,
     vars: { paper: "#070b1e", ink: "#e8ecff", blue: "#b3a6ff", line: "#26305f", muted: "#9aa3d6", surface: "#101736", surface2: "#151d44", surface3: "#1c2655" } },
+  { id: "christmas", name_zh: "聖誕雪夜", name_en: "Christmas Eve", scheme: "dark", animated: true,
+    vars: { paper: "#0a1624", ink: "#f4f7fb", blue: "#ff8a8a", line: "#2b4a3c", muted: "#b9c7d4", surface: "#0f2a20", surface2: "#133325", surface3: "#183d2c" } },
+  { id: "miku", name_zh: "初音蔥綠派對", name_en: "Miku Party", scheme: "light", animated: true,
+    vars: { paper: "#f2fffd", ink: "#10343a", blue: "#0e7a74", line: "#bfece6", muted: "#3f6a70", surface: "#ffffff", surface2: "#f7fffe", surface3: "#e2faf6" } },
 ];
 
 export const DEFAULT_THEME: ThemeId = "classic";
