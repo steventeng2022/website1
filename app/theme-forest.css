@@ -183,3 +183,6 @@ html[data-site-theme="forest"] :is(.premium-header__nav a, .language-toggle) { f
 /* Contrast guarantee (audited) */
 html[data-site-theme="forest"] .section-kicker > span { color: #0b1d14 !important; }
 html[data-site-theme="forest"] .timeline-marker { background-color: #8be35a !important; color: #0b1d14 !important; }
+
+/* The round photo frame clipped the corner caption; centre it as a pill inside the frame. */
+html[data-site-theme="forest"] .hero-photo span { left: 50%; right: auto; bottom: 8%; width: 66%; transform: translateX(-50%); border-radius: 14px; line-height: 1.3; text-align: center; white-space: normal; }

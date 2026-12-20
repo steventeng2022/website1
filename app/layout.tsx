@@ -108,6 +108,7 @@ export default async function RootLayout({
         {children}
         <PublicSiteStatus />
         <VisitorTracker />
+        {siteTheme.id !== "classic" && <script src="/theme-hud.js?v=1" defer />}
         {siteTheme.id === "midnight" && <script src="/midnight-world.js?v=1" defer />}
         {siteTheme.id === "ocean" && <script src="/ocean-world.js?v=1" defer />}
         {siteTheme.id === "sunset" && <script src="/sunset-world.js?v=1" defer />}

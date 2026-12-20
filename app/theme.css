@@ -180,3 +180,12 @@ footer, .public-site-status { color: #f0f4ec; }
   }
 }
 @media (prefers-reduced-motion: reduce) { .theme-toggle, .theme-toggle svg { transition: none; } }
+
+/* Themed callouts get a border and background but kept the base zero left padding, which pressed the project count
+   against the border. Give every non-classic theme's callout inner spacing. */
+html[data-site-theme]:not([data-site-theme="classic"]) .about-portfolio-callout { padding: 16px 20px; }
+
+/* Theme game panels step aside while they sit on top of a link, button or tab (see /theme-hud.js). */
+.hud-dodge, .hud-dodge * { pointer-events: none !important; }
+.hud-dodge { opacity: .28 !important; transition: opacity .2s; }
+@media (prefers-reduced-motion: reduce) { .hud-dodge { transition: none; } }
