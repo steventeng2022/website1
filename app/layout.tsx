@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Press_Start_2P, Pixelify_Sans, Orbitron, Space_Grotesk, Fredoka, Nunito, Fraunces, Lora, Cormorant_Garamond, IBM_Plex_Sans, Pacifico, Mulish, Bungee, DM_Sans, Playfair_Display, Crimson_Pro, Caveat, VT323, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Press_Start_2P, Pixelify_Sans, Orbitron, Space_Grotesk, Fredoka, Nunito, Fraunces, Lora, Cormorant_Garamond, IBM_Plex_Sans, Pacifico, Mulish, Bungee, DM_Sans, Playfair_Display, Crimson_Pro, Caveat, VT323, JetBrains_Mono, Mountains_of_Christmas, Quicksand } from "next/font/google";
 import MusicPlayer from "./music-player";
 import VisitorTracker from "./visitor-tracker";
 import PublicSiteStatus from "./public-site-status";
@@ -23,6 +23,7 @@ import "./theme-ocean.css";
 import "./theme-sunset.css";
 import "./theme-rose.css";
 import "./theme-mono.css";
+import "./theme-christmas.css";
 import "./theme.css";
 import "./admin/admin-feedback.css";
 import "./recovery.css";
@@ -66,6 +67,8 @@ const roseHead = Playfair_Display({ variable: "--font-rose-head", subsets: ["lat
 const roseBody = Crimson_Pro({ variable: "--font-rose-body", subsets: ["latin"], display: "swap", preload: false });
 const roseHand = Caveat({ variable: "--font-rose-hand", subsets: ["latin"], display: "swap", preload: false });
 const monoHead = VT323({ variable: "--font-mono-head", weight: "400", subsets: ["latin"], display: "swap", preload: false });
+const xmasHead = Mountains_of_Christmas({ variable: "--font-xmas-head", weight: ["400", "700"], subsets: ["latin"], display: "swap", preload: false });
+const xmasBody = Quicksand({ variable: "--font-xmas-body", subsets: ["latin"], display: "swap", preload: false });
 const monoBody = JetBrains_Mono({ variable: "--font-mono-body", subsets: ["latin"], display: "swap", preload: false });
 
 // Google Tag Manager for public pages only: the private studio under /admin is never tagged.
@@ -101,7 +104,7 @@ export default async function RootLayout({
     <DocumentLanguage siteTheme={siteTheme.id} siteScheme={siteTheme.id === "classic" ? undefined : siteTheme.scheme} style={custom ? themeStyle(themeSettings.theme, themeSettings.accent) : undefined}>
       <head><script dangerouslySetInnerHTML={{ __html: themeInitScript }} /><script dangerouslySetInnerHTML={{ __html: googleTagScript }} /></head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${pixelFont.variable} ${pixelBody.variable} ${techHead.variable} ${techBody.variable} ${seaHead.variable} ${seaBody.variable} ${forestHead.variable} ${forestBody.variable} ${nightHead.variable} ${nightBody.variable} ${oceanHead.variable} ${oceanBody.variable} ${sunHead.variable} ${sunBody.variable} ${roseHead.variable} ${roseBody.variable} ${roseHand.variable} ${monoHead.variable} ${monoBody.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${pixelFont.variable} ${pixelBody.variable} ${techHead.variable} ${techBody.variable} ${seaHead.variable} ${seaBody.variable} ${forestHead.variable} ${forestBody.variable} ${nightHead.variable} ${nightBody.variable} ${oceanHead.variable} ${oceanBody.variable} ${sunHead.variable} ${sunBody.variable} ${roseHead.variable} ${roseBody.variable} ${roseHand.variable} ${monoHead.variable} ${monoBody.variable} ${xmasHead.variable} ${xmasBody.variable} antialiased`}
       >
         <ThemeSync />
         <SiteMotion />
@@ -116,6 +119,7 @@ export default async function RootLayout({
         {siteTheme.id === "forest" && <script src="/forest-world.js?v=1" defer />}
         {siteTheme.id === "abyss" && <script src="/sea-world.js?v=1" defer />}
         {siteTheme.id === "depth" && <script src="/depth-world.js?v=4" defer />}
+        {siteTheme.id === "christmas" && <script src="/christmas-world.js?v=1" defer />}
         {siteTheme.id === "mario" && <><script src="/mario-world.js?v=4" defer /><script src="/mario-game.js?v=4" defer /></>}
         <MusicPlayer tracks={tracks.map(track=>({id:track.id,title:track.title,artist:track.artist,src:track.audio_url,cover:track.cover_url}))}/>
       </body>
