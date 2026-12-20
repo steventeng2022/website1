@@ -141,3 +141,11 @@ html[data-site-theme="miku"] :is(.premium-header__nav a, .language-toggle) { fon
   .mk-count { right: 10px; bottom: 12px; font-size: 13px; }
   .mk-blob { filter: blur(40px); }
 }
+
+/* Contrast fixes found in the all-themes audit: site status widget and footer links default to colours meant for dark pages. */
+html[data-site-theme="miku"] .public-site-status { color: var(--mk-ink) !important; background: #fff !important; border-color: var(--mk-edge) !important; }
+html[data-site-theme="miku"] .public-site-status :is(strong, small, span, p, a) { color: var(--mk-ink) !important; }
+html[data-site-theme="miku"] .public-site-status > button { color: var(--mk-teal-dark) !important; }
+html[data-site-theme="miku"] :is(.footer-links a, .home-shell > footer a, .portfolio-footer a, .friends-footer a) { color: var(--mk-teal-dark) !important; }
+html[data-site-theme="miku"] footer .section-kicker > span { color: #fff; }
+html[data-site-theme="miku"] :is(.portfolio-placeholder, .page-count) :is(span, strong) { color: var(--mk-ink); }
