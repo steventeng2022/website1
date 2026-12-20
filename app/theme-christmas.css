@@ -148,3 +148,12 @@ html[data-site-theme="christmas"] :is(.premium-header__nav a, .language-toggle) 
   .xw-ground { height: 32px; }
   .xw-gift { width: 30px; height: 30px; }
 }
+
+/* Contrast fixes found in the all-themes audit (!important: the site's dark-mode header rules rank higher) */
+html[data-site-theme="christmas"] .premium-header__brand span { color: var(--xw-gold) !important; }
+html[data-site-theme="christmas"] :is(.about-portfolio-callout strong, .about-portfolio-callout a, .page-count strong, .portfolio-placeholder span) { color: var(--xw-gold); }
+html[data-site-theme="christmas"] :is(.blog-empty span, .page-count span) { color: #d5dee8; }
+html[data-site-theme="christmas"] .premium-header :is(.premium-header__nav > a:not(.premium-header__contact), .language-toggle) { color: #fff6dc !important; }
+html[data-site-theme="christmas"] .skill-grid article :is(h3, p) { background: rgb(0 0 0 / .62); }
+@media (min-width: 1101px) { html[data-site-theme="christmas"] .premium-header .premium-header__nav { background: transparent !important; } }
+@media (max-width: 1100px) { html[data-site-theme="christmas"] .premium-header .premium-header__nav { background: #123f28 !important; border: 2px solid var(--xw-gold) !important; } }
