@@ -271,3 +271,22 @@ html[data-site-theme="rose"] .project-preview :is(.project-preview-label, .proje
 html[data-site-theme="rose"] .public-site-status { color: #2d1a22 !important; }
 html[data-site-theme="rose"] .public-site-status :is(small, strong, span) { color: #2d1a22 !important; }
 html[data-site-theme="rose"] .public-site-status > button { color: #8f1d44 !important; }
+
+/* Text placement: the paper-tag nav did not fit the ribbon in English on any desktop width, and on phones the
+   handwritten labels spilled out of the sketch card onto the STEVEN/FLOWER tabs. */
+@media (min-width: 1101px) {
+  html[data-site-theme="rose"] .premium-header { padding: 0 clamp(14px, 1.6vw, 30px); }
+  html[data-site-theme="rose"] .premium-header .premium-header__nav { font-size: 15px; }
+  html[data-site-theme="rose"] .premium-header .premium-header__nav > a { letter-spacing: .05em; }
+}
+@media (min-width: 1101px) and (max-width: 1200px) {
+  html[data-site-theme="rose"] .premium-header .premium-header__nav { font-size: 14px; }
+  html[data-site-theme="rose"] :is(.premium-header__nav a, .language-toggle) { font-size: 14px !important; }
+}
+@media (max-width: 700px) {
+  html[data-site-theme="rose"] body :is(.character-stage-top span, .character-stage-bottom span, .character-note, .character-controls p, .hero-photo > span, .page-index) { font-size: 17px !important; }
+  html[data-site-theme="rose"] .character-controls { flex-wrap: wrap; row-gap: 10px; }
+  html[data-site-theme="rose"] .character-controls p { flex-basis: 100%; }
+}
+/* Desktop: the long English stage title ran into the "a work in progress" note. */
+@media (min-width: 701px) { html[data-site-theme="rose"] .character-stage-top span { max-width: 36%; } }

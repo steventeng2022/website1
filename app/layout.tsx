@@ -113,6 +113,7 @@ export default async function RootLayout({
         {children}
         <PublicSiteStatus />
         <VisitorTracker />
+        {siteTheme.id !== "classic" && <script src="/theme-hud.js?v=1" defer />}
         {siteTheme.id === "midnight" && <script src="/midnight-world.js?v=1" defer />}
         {siteTheme.id === "ocean" && <script src="/ocean-world.js?v=1" defer />}
         {siteTheme.id === "sunset" && <script src="/sunset-world.js?v=1" defer />}
@@ -123,7 +124,7 @@ export default async function RootLayout({
         {siteTheme.id === "depth" && <script src="/depth-world.js?v=4" defer />}
         {siteTheme.id === "christmas" && <script src="/christmas-world.js?v=1" defer />}
         {siteTheme.id === "miku" && <script src="/miku-world.js?v=1" defer />}
-        {siteTheme.id === "mario" && <><script src="/mario-world.js?v=4" defer /><script src="/mario-game.js?v=4" defer /></>}
+        {siteTheme.id === "mario" && <><script src="/mario-world.js?v=4" defer /><script src="/mario-game.js?v=5" defer /></>}
         <MusicPlayer tracks={tracks.map(track=>({id:track.id,title:track.title,artist:track.artist,src:track.audio_url,cover:track.cover_url}))}/>
       </body>
     </DocumentLanguage>

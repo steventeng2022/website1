@@ -167,3 +167,5 @@ html[data-site-theme="midnight"] :is(.premium-header__nav a, .language-toggle) {
 }
 
 html[data-site-theme="midnight"] .portfolio-placeholder :is(span, strong) { color: #f3eddc !important; }
+/* Star hints sat under the page text (z-index below the sections) and were unreadable over it: lift them and give them a backing. */
+.mn-pop { z-index: 58; padding: 5px 14px; border: 1px solid rgb(180 200 255 / .25); border-radius: 999px; background: rgb(6 10 24 / .84); }

@@ -18,7 +18,7 @@
   function addCss() {
     if (document.getElementById("mwg-css")) return;
     const l = document.createElement("link");
-    l.id = "mwg-css"; l.rel = "stylesheet"; l.href = "/mario-game.css?v=4";
+    l.id = "mwg-css"; l.rel = "stylesheet"; l.href = "/mario-game.css?v=5";
     document.head.appendChild(l);
   }
 
@@ -95,7 +95,7 @@
     if (intro) mk("mwg-title-intro", title).textContent = intro;
     const help = mk("mwg-help", title);
     help.textContent = en ? "← → move · Space jump · bump the ? blocks from below" : "← → 移動 · 空白鍵跳躍 · 從下方頂「?」方塊";
-    put(title, 150, 0);
+    put(title, innerWidth < 800 ? Math.round(innerWidth * 0.08) : 150, 0);
 
     const solids = [], blocks = [], coins = [], critters = [], pipes = [];
     const addSolid = (x, y, w, h, extra) => { const s = Object.assign({ x, y, w, h }, extra || {}); solids.push(s); return s; };

@@ -102,3 +102,13 @@ html.mw-game-on .mwg-content .skill-grid article { min-height: 0; }
 
 html.mw-game-on .mwg-content :is(p, li, span, strong, .about-copy, .footer-note, .contact-line) { font-size: 18px; line-height: 1.7; }
 html.mw-game-on .mwg-content h2 { font-family: var(--mw-pixel, monospace); }
+
+/* Phones / touch: the title board started 150px in and ran off the right edge, the keyboard help is irrelevant next to the
+   touch pad, and the music button sat exactly on the A (jump) button. */
+@media (pointer: coarse), (max-width: 800px) {
+  .mwg-title { width: calc(100vw - 16vw - 64px); }
+  .mwg-title-hi { margin-bottom: 6px; font-size: 20px; }
+  .mwg-title-intro { margin-top: 12px; padding: 10px 12px; font-size: 15px; line-height: 1.55; }
+  .mwg-help { display: none; }
+  html.mw-game-on .music-player { bottom: 100px !important; }
+}

@@ -180,3 +180,34 @@ footer, .public-site-status { color: #f0f4ec; }
   }
 }
 @media (prefers-reduced-motion: reduce) { .theme-toggle, .theme-toggle svg { transition: none; } }
+
+/* Themed callouts get a border and background but kept the base zero left padding, which pressed the project count
+   against the border. Give every non-classic theme's callout inner spacing. */
+html[data-site-theme]:not([data-site-theme="classic"]) .about-portfolio-callout { padding: 16px 20px; }
+
+/* Theme game panels step aside while they sit on top of a link, button or tab (see /theme-hud.js). */
+.hud-dodge, .hud-dodge * { pointer-events: none !important; }
+.hud-dodge { opacity: .28 !important; transition: opacity .2s; }
+@media (prefers-reduced-motion: reduce) { .hud-dodge { transition: none; } }
+
+/* The dark-mode header rules above (:root[data-theme="dark"] .premium-header ...) outrank the themes' own header styles:
+   on wide screens they painted the inline nav as a solid block of page colour inside the themed header. The nav only
+   needs a background when it collapses into a dropdown (<= 1100px). */
+@media (min-width: 1101px) { html[data-site-theme]:not([data-site-theme="classic"]) .premium-header .premium-header__nav { background: transparent; } }
+
+/* Text placement fixes from the all-themes text check. */
+@media (min-width: 1101px) {
+  /* Themes use larger nav type than Classic: in English the last items (Let's talk / 繁中) were pushed past the header
+     at 1101-1440px (Sunset, Rose, Mario). Tighten spacing as the window narrows and never wrap a label. */
+  html[data-site-theme]:not([data-site-theme="classic"]) .premium-header .premium-header__inner { gap: clamp(12px, 1.6vw, 32px); }
+  html[data-site-theme]:not([data-site-theme="classic"]) .premium-header .premium-header__nav { gap: clamp(4px, .9vw, 25.6px); }
+  html[data-site-theme]:not([data-site-theme="classic"]) .premium-header .premium-header__nav > a:not(.premium-header__contact) { padding-left: clamp(6px, .8vw, 14px); padding-right: clamp(6px, .8vw, 14px); }
+  html[data-site-theme]:not([data-site-theme="classic"]) .premium-header :is(.premium-header__nav > a, .language-toggle) { white-space: nowrap; }
+  html[data-site-theme]:not([data-site-theme="classic"]) .premium-header .premium-header__language { flex-shrink: 0; }
+}
+/* The status line was cut off with "…" once themes enlarged it; let it wrap instead. */
+html[data-site-theme]:not([data-site-theme="classic"]) .discord-status-copy strong { overflow: visible; white-space: normal; text-overflow: clip; }
+/* Page count label was sized for 10px type ("PROJECTS & EXPERIMENTS" broke one word per line); page index could run off the edge on phones. */
+html[data-site-theme]:not([data-site-theme="classic"]) .page-count > span { max-width: 16ch; }
+html[data-site-theme]:not([data-site-theme="classic"]) .page-heading-meta { flex-wrap: wrap; row-gap: 8px; }
+html[data-site-theme]:not([data-site-theme="classic"]) .page-heading-meta .page-index { white-space: nowrap; }
