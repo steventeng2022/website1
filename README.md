@@ -105,7 +105,7 @@ Classic is the plain site. Every other theme is a different experience, not a re
 | Sunset | Retro road trip | Scroll to drive, collect souvenirs, honk the horn |
 | Rose | Scrapbook and letter desk | Drag stickers onto the page, press wax seals, write a letter (stays local) |
 | Mono | Terminal | Play an ASCII roguelike and run commands such as `cd projects` |
-| Christmas Eve | Snowy night | Blow the falling snow aside with the pointer, find five presents hidden around the site to send Santa's sleigh across the moon, switch the tree lights on and off |
+| Christmas Eve | Snowy night | Blow the falling snow aside with the pointer, find five presents hidden around the site to send Santa's sleigh across the moon, switch the tree lights on and off; a bunch of little Santas hop around at random, on the snow and on the page's boxes (click one to send it flying, switch the lights off to send them home) |
 | Miku Party | Candy-coloured idol concert | Click anywhere for confetti (notes, stars, hearts, leeks), catch 39 floating notes for a rainbow "39 fever" |
 
 Each themed experience is a stylesheet plus a script, loaded only while that theme is active:

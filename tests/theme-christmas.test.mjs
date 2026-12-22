@@ -32,3 +32,16 @@ test("christmas world is a snow-and-presents toy that never hijacks real links",
   assert.doesNotMatch(js, /new Audio|AudioContext|\.(mp3|ogg|wav)\b/);
   assert.doesNotMatch(js, /fetch\(|XMLHttpRequest/);
 });
+
+test("the jumping santas never block the page and can be switched off", async () => {
+  const [js, css] = await Promise.all([read("public/christmas-world.js"), read("app/theme-christmas.css")]);
+  assert.match(css, /\.xw-santas \{[^}]*pointer-events: none/);
+  assert.match(css, /\.xw-santas\[hidden\] \{ display: none; \}/);
+  assert.match(js, /santas\.show\(lit\)/);
+  assert.match(js, /santas\.stop\(\)/);
+  // links and buttons are ruled out before a click can reach a santa
+  assert.ok(js.indexOf("target.closest(INTERACTIVE)) return") < js.indexOf("santas.poke("));
+  // the only place they move is the animation loop, which reduced motion never starts
+  assert.equal(js.split("santas.step(").length, 2);
+  assert.match(js, /if \(reduce\) draw\(\); else raf = requestAnimationFrame\(frame\)/);
+});
