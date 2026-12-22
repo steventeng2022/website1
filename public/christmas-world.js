@@ -2,6 +2,8 @@
  * Snow falls over moonlit hills; your pointer is a warm breath that blows the flakes aside, and clicking an empty spot
  * throws a puff of snow. Five presents are hidden across the site (a couple per page, wherever you scroll): open all
  * five and Santa's sleigh crosses the moon. Click the little tree in the corner to switch its lights on and off.
+ * A bunch of little Santas hop around at random, on the snow and on top of the page's boxes; click one to send it
+ * flying. Switching the tree lights off sends them home, so there is always a way to stop the movement.
  * All art is original SVG/canvas drawn in code; no audio, no libraries. Decorative layers are aria-hidden and
  * pointer-events: none, and clicks are hit-tested so real links and buttons always work. Admin is excluded.
  * Progress (which presents are open, tree lights) is kept in localStorage only. */
@@ -37,6 +39,112 @@
     .map(([box, ribbon]) => uri(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><rect x='4' y='16' width='36' height='26' rx='3' fill='${box}'/><rect x='2' y='11' width='40' height='9' rx='2' fill='${box}' stroke='rgba(0,0,0,.25)'/><rect x='19' y='11' width='6' height='31' fill='${ribbon}'/><path d='M22 11 C14 0 6 6 14 11 Z M22 11 C30 0 38 6 30 11 Z' fill='${ribbon}'/></svg>`));
   const SLEIGH = uri(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 80'><g fill='#1a1410'><path d='M150 46 h60 q14 0 18 -14 l4 2 q-4 20 -22 20 h-64 z'/><path d='M156 30 h44 l-4 16 h-40 z'/><path d='M150 58 h70 q10 0 12 -8' stroke='#1a1410' stroke-width='3' fill='none'/><circle cx='176' cy='22' r='7'/><path d='M168 30 q8 -6 16 0 z'/><path d='M20 40 q20 -10 40 -2 l8 -14 4 2 -6 14 q10 4 8 14 h-6 l-4 -8 -24 2 -6 8 h-6 l4 -10 q-12 -2 -12 -6 z'/><path d='M66 24 l-6 -10 m6 10 l4 -12 m-4 12 l8 -6' stroke='#1a1410' stroke-width='2.5'/><path d='M82 40 q20 -10 40 -2 l8 -14 4 2 -6 14 q10 4 8 14 h-6 l-4 -8 -24 2 -6 8 h-6 l4 -10 q-12 -2 -12 -6 z'/><path d='M128 24 l-6 -10 m6 10 l4 -12 m-4 12 l8 -6' stroke='#1a1410' stroke-width='2.5'/></g><path d='M70 44 L150 50' stroke='#1a1410' stroke-width='1.5'/><circle cx='132' cy='30' r='2.5' fill='#ff3b3b'/></svg>`);
 
+  // One little Santa, seen from the front. `up` is the mid-air pose: arms thrown up, legs apart.
+  const SANTA = (skin, up) => uri(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 76'>`
+    + (up ? `<path d='M24 58 L15 68 M40 58 L49 68' stroke='#b3202a' stroke-width='10' stroke-linecap='round'/><ellipse cx='13' cy='70' rx='8' ry='5' fill='#1c1a22'/><ellipse cx='51' cy='70' rx='8' ry='5' fill='#1c1a22'/><path d='M17 42 L8 27 M47 42 L56 27' stroke='#c8242f' stroke-width='9' stroke-linecap='round'/><circle cx='7' cy='23' r='5' fill='#1d5c38'/><circle cx='57' cy='23' r='5' fill='#1d5c38'/>`
+      : `<path d='M25 58 V68 M39 58 V68' stroke='#b3202a' stroke-width='10'/><ellipse cx='23' cy='71' rx='9' ry='5' fill='#1c1a22'/><ellipse cx='41' cy='71' rx='9' ry='5' fill='#1c1a22'/><path d='M17 43 L9 54 M47 43 L55 54' stroke='#c8242f' stroke-width='9' stroke-linecap='round'/><circle cx='8' cy='57' r='5' fill='#1d5c38'/><circle cx='56' cy='57' r='5' fill='#1d5c38'/>`)
+    + `<ellipse cx='32' cy='50' rx='19' ry='16' fill='#d62b37'/><path d='M29 36 h6 v30 h-6 z' fill='#fff'/><path d='M13.5 52 h37 v6 h-37 z' fill='#1c1a22'/><rect x='27' y='50.5' width='10' height='9' rx='2' fill='#ffd36b'/>`
+    + `<circle cx='32' cy='27' r='13' fill='${skin}'/><path d='M18 27 Q20 48 32 48 Q44 48 46 27 Q40 33 32 31 Q24 33 18 27 Z' fill='#fff'/><circle cx='27' cy='25' r='1.9' fill='#2a1c18'/><circle cx='37' cy='25' r='1.9' fill='#2a1c18'/><circle cx='32' cy='29' r='2.6' fill='#e8837a'/>${up ? "<ellipse cx='32' cy='37' rx='3.5' ry='3' fill='#7d1018'/>" : "<path d='M28 36 q4 3.5 8 0' stroke='#7d1018' stroke-width='1.8' fill='none' stroke-linecap='round'/>"}`
+    + `<path d='M19 18 Q24 1 42 4 Q52 6 53 16 Q47 11 43 12 L45 18 Z' fill='#d62b37'/><rect x='16' y='15' width='32' height='7' rx='3.5' fill='#fff'/><circle cx='53' cy='18' r='4.5' fill='#fff'/></svg>`);
+  const SKINS = ["#ffd9bd", "#e8b48c", "#b97a50", "#7d4c30"];
+  const STANDS = ".section, .page-intro, .article, .project-card, .portfolio-card, .friend-card, .blog-card, .timeline-content, .discord-status-card"; // boxes a Santa may land on
+
+  // Hops are timed arcs between two standing spots. A spot is the snow at the bottom of the screen or the top edge of a
+  // box on the page, measured live, so a standing Santa stays on its box while the page scrolls.
+  function makeSantas() {
+    const layer = mk("xw-santas", document.body); layer.setAttribute("aria-hidden", "true");
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const TOP = 150; // keeps a Santa standing on a box clear of the sticky header
+    const list = [];
+    let boxes = [], scanAt = 0, on = false;
+    const count = () => (innerWidth < 700 ? 5 : 9);
+    const floorSpot = x => ({ box: null, off: clamp(x, 30, Math.max(30, innerWidth - 30)) });
+    function at(spot) {
+      if (!spot.box) return { x: clamp(spot.off, 30, Math.max(30, innerWidth - 30)), y: innerHeight - 8, ok: true };
+      const r = spot.box.getBoundingClientRect();
+      return { x: r.left + spot.off * r.width, y: r.top + 3, ok: spot.box.isConnected && r.width > 0 && r.top > TOP && r.top < innerHeight - 10 };
+    }
+    function scan() {
+      boxes = [...document.querySelectorAll(STANDS)].filter(b => { const r = b.getBoundingClientRect(); return r.width > 120 && r.height > 60 && r.top > TOP && r.top < innerHeight - 60; });
+    }
+    function pick(x) {
+      const reach = Math.min(420, innerWidth * 0.6);
+      if (boxes.length && Math.random() < 0.55) {
+        const box = boxes[Math.floor(Math.random() * boxes.length)], r = box.getBoundingClientRect();
+        const lo = Math.max(r.left + 24, x - reach, 30), hi = Math.min(r.right - 24, x + reach, innerWidth - 30);
+        if (hi > lo) return { box, off: (rnd(lo, hi) - r.left) / r.width };
+      }
+      return floorSpot(rnd(Math.max(30, x - reach), Math.min(innerWidth - 30, x + reach)));
+    }
+    function pose(s, up) { if (s.up !== up) { s.up = up; s.art.style.backgroundImage = up ? s.airArt : s.standArt; } }
+    function jump(s, big) {
+      s.to = pick(s.x);
+      const end = at(s.to);
+      s.x0 = s.x; s.y0 = s.y; s.t = 0; s.air = true;
+      s.h = big ? rnd(240, 340) : rnd(50, 190);
+      s.h = Math.max(30, Math.min(s.h, Math.min(s.y0, end.y) - 90)); // stay on screen
+      s.dur = clamp(0.42 + Math.sqrt(s.h + Math.abs(end.y - s.y0) * 0.5) / 22, 0.5, 1.5);
+      s.spin = big ? (Math.random() < 0.5 ? -720 : 720) : Math.random() < 0.18 ? (end.x < s.x ? -360 : 360) : 0;
+      s.lean = clamp((end.x - s.x) / 18, -16, 16);
+      pose(s, true);
+    }
+    function add() {
+      const el = mk("xw-santa", layer), art = mk("xw-santa-art", el);
+      const skin = SKINS[list.length % SKINS.length], size = rnd(0.8, 1.2) * (innerWidth < 700 ? 0.8 : 1);
+      const s = { el, art, size, standArt: SANTA(skin, false), airArt: SANTA(skin, true), spot: floorSpot(rnd(30, innerWidth - 30)), wait: rnd(0, 1.5), rest: 0, t: 0, air: false };
+      const p = at(s.spot); s.x = p.x; s.y = p.y;
+      el.style.width = `${64 * size}px`; el.style.height = `${76 * size}px`;
+      pose(s, false); list.push(s); paint(s, 1, 1, 0);
+    }
+    function paint(s, sx, sy, rot) {
+      s.el.style.transform = `translate(${(s.x - 32 * s.size).toFixed(1)}px, ${(s.y - 76 * s.size).toFixed(1)}px)`;
+      s.art.style.transform = `rotate(${rot.toFixed(1)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+    }
+    function step(dt) {
+      if (!on) return;
+      while (list.length < count()) add();
+      while (list.length > count()) list.pop().el.remove();
+      scanAt -= dt; if (scanAt <= 0) { scanAt = 0.6; scan(); }
+      for (const s of list) {
+        if (s.air) {
+          s.t += dt / s.dur;
+          let end = at(s.to);
+          if (!end.ok) { s.to = floorSpot(end.x); end = at(s.to); } // its box scrolled away: land on the snow
+          const p = Math.min(1, s.t);
+          s.x = s.x0 + (end.x - s.x0) * p;
+          s.y = s.y0 + (end.y - s.y0) * p - s.h * 4 * p * (1 - p);
+          if (p >= 1) { s.air = false; s.spot = s.to; s.rest = 0; s.wait = Math.random() < 0.6 ? rnd(0.12, 0.5) : rnd(0.8, 2.6); pose(s, false); paint(s, 1.18, 0.8, 0); }
+          else { const ease = p * p * (3 - 2 * p); paint(s, 0.96, 1.05, s.spin ? s.spin * ease : s.lean * Math.sin(p * Math.PI)); }
+          continue;
+        }
+        const here = at(s.spot);
+        if (!here.ok) { s.x = clamp(here.x, 30, innerWidth - 30); s.y = clamp(here.y, TOP, innerHeight - 8); jump(s, false); continue; }
+        s.x = here.x; s.y = here.y; s.rest += dt;
+        // squash on landing, crouch just before the next jump
+        const land = Math.max(0, 1 - s.rest / 0.16), crouch = Math.max(0, 1 - (s.wait - s.rest) / 0.14), q = Math.min(1, Math.max(land, crouch));
+        paint(s, 1 + 0.18 * q, 1 - 0.2 * q, 0);
+        if (s.rest >= s.wait) jump(s, false);
+      }
+    }
+    return {
+      step,
+      show(v) { on = v; layer.hidden = !v; if (v) { while (list.length < count()) add(); } },
+      resize() { for (const s of list) if (!s.air) { const p = at(s.spot); s.x = p.x; s.y = p.y; paint(s, 1, 1, 0); } },
+      // Clicking a Santa: the layer itself never takes clicks, so test by position.
+      poke(x, y) {
+        if (!on) return null;
+        const s = list.find(v => Math.abs(x - v.x) < 30 * v.size && y < v.y + 4 && y > v.y - 78 * v.size);
+        if (!s) return null;
+        const say = mk("xw-ho", layer); say.textContent = en() ? "Ho ho ho!" : "呵呵呵！";
+        say.style.left = `${clamp(s.x, 50, innerWidth - 50)}px`; say.style.top = `${Math.max(70, s.y - 96 * s.size)}px`;
+        setTimeout(() => say.remove(), 1100);
+        if (!reduce) jump(s, true);
+        return s;
+      },
+      stop() { layer.remove(); },
+    };
+  }
+
   function build() {
     const lang = en();
     const t = (zh, enText) => (lang ? enText : zh);
@@ -57,6 +165,7 @@
     const paintTree = () => { tree.style.backgroundImage = TREE(lit); tree.classList.toggle("xw-tree-lit", lit); };
     const paintCount = () => { count.textContent = `🎁 ${found.length} / ${GIFTS}`; };
     paintTree(); paintCount();
+    const santas = makeSantas(); santas.show(lit);
     let toastTimer = 0;
     function say(msg) { toast.textContent = msg; toast.classList.add("xw-toast-on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("xw-toast-on"), 3200); }
     function flySleigh() { sleigh.classList.remove("xw-sleigh-go"); void sleigh.offsetWidth; sleigh.classList.add("xw-sleigh-go"); }
@@ -108,9 +217,10 @@
       const target = e.target;
       if (!(target instanceof Element)) return;
       if (target.closest(".xw-tree")) {
-        lit = !lit; store.set(LIT, lit); paintTree();
+        lit = !lit; store.set(LIT, lit); paintTree(); santas.show(lit);
         const r = tree.getBoundingClientRect(); puff(r.left + r.width / 2, r.top + 10, 14);
         if (found.length >= GIFTS) { flySleigh(); say(t("聖誕快樂！雪橇又出發了。", "Merry Christmas! Off goes the sleigh again.")); }
+        else say(lit ? t("燈亮了，聖誕老人們又跳出來了！", "Lights on: the Santas are back!") : t("燈關了，聖誕老人們回家休息了。", "Lights off: the Santas went home."));
         return;
       }
       const gift = target.closest(".xw-gift");
@@ -126,11 +236,12 @@
       if (target.closest(INTERACTIVE)) return;
       const sel = window.getSelection && window.getSelection();
       if (sel && String(sel).length) return;
+      santas.poke(e.clientX, e.clientY);
       puff(e.clientX, e.clientY, 12);
     }
     const onMove = e => { ptr.x = e.clientX; ptr.y = e.clientY; };
     const onLeave = () => { ptr.x = ptr.y = -999; };
-    const onResize = () => { size(); if (reduce) draw(); };
+    const onResize = () => { size(); santas.resize(); if (reduce) draw(); };
     document.addEventListener("click", onClick);
     addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerleave", onLeave);
@@ -158,7 +269,7 @@
           Object.assign(f, newFlake(false)); if (f.x < 0) f.x += W;
         }
       }
-      draw();
+      draw(); santas.step(dt);
       raf = requestAnimationFrame(frame);
     }
     if (reduce) draw(); else raf = requestAnimationFrame(frame);
@@ -169,7 +280,7 @@
       stop() {
         stopped = true; cancelAnimationFrame(raf); clearInterval(regrow); clearTimeout(toastTimer);
         document.removeEventListener("click", onClick); removeEventListener("pointermove", onMove); document.removeEventListener("pointerleave", onLeave); removeEventListener("resize", onResize);
-        layer.remove(); ui.remove(); giftLayer.remove();
+        layer.remove(); ui.remove(); giftLayer.remove(); santas.stop();
       },
     };
   }
